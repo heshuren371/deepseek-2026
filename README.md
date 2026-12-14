@@ -38,8 +38,8 @@ python3 -m http.server 4173
 ## 发给微信好友
 
 1. 最省事：发在线版链接 <https://heshuren371.github.io/deepseek-2026/>，手机、平板、电脑都能直接打开。
-2. 想直接发图：发 `share-poster.png`，任何聊天窗口都能看。
-3. 想发文件：发 `deepseek-2026-wechat.zip`；对方解压后双击 `deepseek-2026.html` 即可离线打开。
+2. 想直接发图：[发分享长图](share-poster.png)，任何聊天窗口都能看；方形预览用 [分享封面](share-cover.png)。
+3. 想发文件：[下载微信分享包](https://github.com/heshuren371/deepseek-2026/raw/main/deepseek-2026-wechat.zip)；对方解压后双击 `deepseek-2026.html` 即可离线打开。
 
 ## 口径
 
