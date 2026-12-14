@@ -1,0 +1,4386 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f3eddf">
+  <meta name="description" content="DeepSeek 2026 年度成绩单：从 4 月首发的 V4 Preview，到 12 月 14 日的 V4.1-Flash-1214。可回放的年度基准曲线、1214 完整成绩单与六模型对比。">
+  <title>DeepSeek 2026：一年，走了多远？</title>
+  <link rel="canonical" href="https://heshuren371.github.io/deepseek-2026/">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="DeepSeek 2026：一年，走了多远？">
+  <meta property="og:description" content="从 4 月的 V4 Preview，到 12 月 14 日的 V4.1-Flash-1214。用 5 条能力曲线、1 张最新成绩单，看 DeepSeek 这一年走了多远。">
+  <meta property="og:url" content="https://heshuren371.github.io/deepseek-2026/">
+  <meta property="og:image" content="https://heshuren371.github.io/deepseek-2026/share-cover.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23121826'/%3E%3Cpath d='M15 43V21h10c8 0 13 4 13 11s-5 11-13 11H15zm8-6h1c4 0 6-2 6-5s-2-5-6-5h-1v10z' fill='%23f3eddf'/%3E%3Cpath d='M45 24l6 0-9 18h-6l9-18z' fill='%23ff6a2a'/%3E%3C/svg%3E">
+  <style>
+:root {
+  --paper: #f3eddf;
+  --paper-light: #fbf7ee;
+  --paper-dark: #e8dfca;
+  --ink: #121826;
+  --ink-2: #3d4656;
+  --muted: #5f6879;
+  --line: rgba(18, 24, 38, 0.15);
+  --line-strong: rgba(18, 24, 38, 0.3);
+  --blue: #3454e8;
+  --blue-bright: #8099ff;
+  --orange: #b53d13;
+  --orange-bright: #ff7a44;
+  --dark: #0e1524;
+  --sans: "Avenir Next", "Avenir", "Helvetica Neue", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+  --display: "Iowan Old Style", "Baskerville", "Palatino", "Songti SC", "STSong", "Noto Serif CJK SC", Georgia, serif;
+  --mono: "SFMono-Regular", "SF Mono", "Menlo", "Monaco", "Consolas", monospace;
+  --track: var(--blue);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 84px;
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  overflow-x: clip;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--sans);
+  font-size: 16px;
+  line-height: 1.65;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+::selection {
+  background: var(--blue);
+  color: var(--paper-light);
+}
+
+a {
+  color: inherit;
+}
+
+button,
+input {
+  font: inherit;
+}
+
+button {
+  -webkit-tap-highlight-color: transparent;
+}
+
+h1,
+h2,
+h3,
+p,
+dl,
+dd,
+ol {
+  margin-top: 0;
+}
+
+:focus-visible {
+  outline: 2px solid var(--blue);
+  outline-offset: 4px;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.skip-link {
+  position: fixed;
+  top: 10px;
+  left: 10px;
+  z-index: 200;
+  padding: 8px 14px;
+  border-radius: 999px;
+  background: var(--ink);
+  color: var(--paper);
+  text-decoration: none;
+  transform: translateY(-200%);
+}
+
+.skip-link:focus {
+  transform: translateY(0);
+}
+
+.wrap {
+  width: 100%;
+  max-width: 1284px;
+  margin-inline: auto;
+  padding-inline: 32px;
+}
+
+.eyebrow {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 0;
+  color: var(--ink-2);
+  font-family: var(--mono);
+  font-size: 11.5px;
+  font-weight: 500;
+  letter-spacing: 0.075em;
+  line-height: 1.4;
+  text-transform: uppercase;
+}
+
+.eyebrow-line {
+  display: inline-block;
+  width: 28px;
+  height: 1px;
+  background: currentColor;
+}
+
+/* ---------- masthead ---------- */
+
+.masthead {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  border-bottom: 1px solid var(--line);
+  background: rgba(243, 237, 223, 0.86);
+  -webkit-backdrop-filter: blur(15px) saturate(130%);
+  backdrop-filter: blur(15px) saturate(130%);
+}
+
+.masthead-inner {
+  display: flex;
+  align-items: center;
+  gap: 30px;
+  height: 66px;
+}
+
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  margin-right: auto;
+  color: var(--ink);
+  text-decoration: none;
+}
+
+.brand-mark {
+  display: grid;
+  width: 31px;
+  height: 31px;
+  place-items: center;
+  border-radius: 9px;
+  background: var(--ink);
+  color: var(--paper);
+  font-family: var(--display);
+  font-size: 22px;
+  font-weight: 700;
+  line-height: 1;
+}
+
+.brand-text {
+  font-size: 16px;
+  font-weight: 700;
+  letter-spacing: -0.025em;
+}
+
+.brand-text b {
+  margin-left: 5px;
+  color: var(--muted);
+  font-family: var(--mono);
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.02em;
+}
+
+.main-nav {
+  display: flex;
+  align-items: center;
+  gap: clamp(16px, 2.2vw, 30px);
+}
+
+.main-nav a {
+  position: relative;
+  color: var(--ink-2);
+  font-size: 13px;
+  font-weight: 500;
+  letter-spacing: 0.01em;
+  text-decoration: none;
+}
+
+.main-nav a::after {
+  position: absolute;
+  right: 0;
+  bottom: -5px;
+  left: 0;
+  height: 1px;
+  background: var(--blue);
+  content: "";
+  transform: scaleX(0);
+  transform-origin: right;
+  transition: transform 0.25s ease;
+}
+
+.main-nav a:hover::after,
+.main-nav a:focus-visible::after {
+  transform: scaleX(1);
+  transform-origin: left;
+}
+
+.update-chip {
+  display: inline-flex;
+  flex: 0 0 auto;
+  align-items: center;
+  gap: 7px;
+  padding: 6px 10px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  color: var(--ink-2);
+  font-family: var(--mono);
+  font-size: 10.5px;
+  letter-spacing: 0.015em;
+  line-height: 1;
+  white-space: nowrap;
+}
+
+.update-chip i {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--orange);
+  box-shadow: 0 0 0 3px rgba(217, 79, 27, 0.13);
+}
+
+/* ---------- hero ---------- */
+
+.hero {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  padding-top: clamp(56px, 8vw, 105px);
+}
+
+.hero::before {
+  position: absolute;
+  z-index: -3;
+  inset: 0;
+  background:
+    radial-gradient(ellipse 45% 50% at 84% 50%, rgba(52, 84, 232, 0.16), transparent 72%),
+    linear-gradient(180deg, #f6f1e6 0%, #f3eddf 70%, #efe6d6 100%);
+  content: "";
+}
+
+.hero::after {
+  position: absolute;
+  z-index: -2;
+  top: -23vw;
+  right: -13vw;
+  width: 64vw;
+  height: 64vw;
+  border: 1px solid rgba(18, 24, 38, 0.11);
+  border-radius: 50%;
+  box-shadow: 0 0 0 7vw rgba(255, 255, 255, 0.035), 0 0 0 14vw rgba(52, 84, 232, 0.045);
+  content: "";
+  pointer-events: none;
+}
+
+.hero-wrap {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  grid-template-columns: minmax(0, 1.32fr) minmax(380px, 0.8fr);
+  gap: clamp(28px, 5vw, 70px);
+  align-items: center;
+}
+
+.hero-copy {
+  position: relative;
+  z-index: 1;
+}
+
+.hero-copy .eyebrow {
+  color: var(--orange);
+}
+
+.hero h1 {
+  margin: 16px 0 24px;
+  color: var(--ink);
+  font-family: var(--display);
+  font-size: clamp(4.3rem, 8.6vw, 8.4rem);
+  font-weight: 600;
+  letter-spacing: -0.06em;
+  line-height: 0.86;
+}
+
+.h1-year {
+  display: block;
+  margin: 0 0 0.72em;
+  font-family: var(--sans);
+  font-size: 0.2em;
+  font-weight: 600;
+  letter-spacing: 0.025em;
+  line-height: 1.1;
+}
+
+.h1-brand,
+.h1-question {
+  display: block;
+}
+
+.h1-brand {
+  white-space: nowrap;
+}
+
+.h1-question {
+  color: var(--blue);
+}
+
+.lede {
+  max-width: 34em;
+  margin: 0 0 28px;
+  color: var(--ink-2);
+  font-size: clamp(16.5px, 1.5vw, 19px);
+  line-height: 1.82;
+}
+
+.hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px 22px;
+}
+
+.scroll-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  padding: 9px 10px 9px 20px;
+  border-radius: 999px;
+  background: var(--ink);
+  color: var(--paper-light);
+  font-size: 13.5px;
+  font-weight: 600;
+  line-height: 1.25;
+  text-decoration: none;
+  transition: background-color 0.2s ease, transform 0.2s ease;
+}
+
+.scroll-link:hover {
+  background: var(--blue);
+  transform: translateY(-2px);
+}
+
+.scroll-link-icon {
+  display: grid;
+  width: 27px;
+  height: 27px;
+  place-items: center;
+  border-radius: 50%;
+  background: var(--blue);
+  color: #fff;
+  font-size: 15px;
+  line-height: 1;
+  transition: background-color 0.2s ease;
+}
+
+.scroll-link:hover .scroll-link-icon {
+  background: var(--ink);
+}
+
+.quiet-link {
+  color: var(--ink-2);
+  font-size: 12.5px;
+  font-weight: 500;
+  text-decoration-color: rgba(18, 24, 38, 0.3);
+  text-underline-offset: 0.25em;
+}
+
+.quiet-link:hover {
+  color: var(--blue);
+}
+
+.score-card {
+  position: relative;
+  z-index: 2;
+  padding: 27px 28px 20px;
+  overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 22px;
+  background:
+    radial-gradient(circle at 95% 8%, rgba(52, 84, 232, 0.46), transparent 38%),
+    var(--dark);
+  box-shadow: 16px 18px 0 rgba(18, 24, 38, 0.11);
+  color: var(--paper);
+  transform: rotate(1.25deg);
+  animation: card-in 0.9s 0.14s cubic-bezier(0.2, 0.75, 0.2, 1) both;
+}
+
+.score-top {
+  display: flex;
+  justify-content: space-between;
+  gap: 14px;
+  color: rgba(243, 237, 223, 0.68);
+  font-family: var(--mono);
+  font-size: 10.5px;
+  letter-spacing: 0.07em;
+  line-height: 1.4;
+  text-transform: uppercase;
+}
+
+.score-top i {
+  color: rgba(243, 237, 223, 0.32);
+  font-style: normal;
+}
+
+.score-main {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+  gap: 7px;
+  align-items: end;
+  padding: 27px 0 19px;
+  border-bottom: 1px solid rgba(243, 237, 223, 0.16);
+}
+
+.score-side {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+}
+
+.score-caption {
+  color: rgba(243, 237, 223, 0.57);
+  font-family: var(--mono);
+  font-size: 10px;
+  letter-spacing: 0.08em;
+  line-height: 1.4;
+}
+
+.score-number {
+  margin: 10px 0 5px;
+  color: var(--paper);
+  font-family: var(--display);
+  font-size: clamp(3.5rem, 5.3vw, 5rem);
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.055em;
+  line-height: 0.82;
+}
+
+.score-side.is-now .score-number {
+  color: var(--blue-bright);
+}
+
+.score-model {
+  overflow: hidden;
+  color: rgba(243, 237, 223, 0.54);
+  font-family: var(--mono);
+  font-size: 10px;
+  letter-spacing: 0.01em;
+  line-height: 1.4;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.score-arrow {
+  align-self: end;
+  padding-bottom: 0.28em;
+  color: var(--orange-bright);
+  font-family: var(--display);
+  font-size: 1.8rem;
+  line-height: 1;
+}
+
+.score-bars {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+  padding: 17px 0 13px;
+}
+
+.score-bar-row {
+  display: grid;
+  grid-template-columns: 38px minmax(0, 1fr);
+  gap: 9px;
+  align-items: center;
+  color: rgba(243, 237, 223, 0.55);
+  font-family: var(--mono);
+  font-size: 10px;
+  line-height: 1.2;
+}
+
+.score-track {
+  height: 8px;
+  overflow: hidden;
+  border-radius: 999px;
+  background: rgba(243, 237, 223, 0.1);
+}
+
+.score-track i {
+  display: block;
+  width: calc(var(--v) * 1%);
+  height: 100%;
+  border-radius: inherit;
+  background: rgba(243, 237, 223, 0.37);
+  transform-origin: left center;
+  animation: grow-bar 1.15s 0.55s cubic-bezier(0.2, 0.75, 0.2, 1) both;
+}
+
+.score-track i.is-now {
+  background: linear-gradient(90deg, #5f7fff, #a9bfff);
+}
+
+.score-foot {
+  display: flex;
+  align-items: end;
+  justify-content: space-between;
+  gap: 14px;
+}
+
+.score-foot > div {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.score-foot strong {
+  color: var(--orange-bright);
+  font-family: var(--display);
+  font-size: 2.35rem;
+  font-weight: 500;
+  letter-spacing: -0.04em;
+  line-height: 0.9;
+}
+
+.score-foot span {
+  color: rgba(243, 237, 223, 0.54);
+  font-size: 10.5px;
+  line-height: 1.45;
+}
+
+.score-foot a {
+  color: var(--paper);
+  font-family: var(--mono);
+  font-size: 10.5px;
+  line-height: 1.4;
+  text-align: right;
+  text-decoration-color: rgba(243, 237, 223, 0.32);
+  text-underline-offset: 0.24em;
+}
+
+.score-foot a:hover {
+  color: var(--blue-bright);
+}
+
+.score-note {
+  margin: 17px 0 0;
+  color: rgba(243, 237, 223, 0.5);
+  font-size: 10px;
+  line-height: 1.5;
+}
+
+.hero-facts {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  margin: clamp(56px, 7vw, 96px) 0 0;
+  padding: 27px 0 38px;
+  border-top: 1px solid var(--line-strong);
+}
+
+.hero-facts > div {
+  padding: 0 28px;
+}
+
+.hero-facts > div:first-child {
+  padding-left: 0;
+}
+
+.hero-facts > div + div {
+  border-left: 1px solid var(--line);
+}
+
+.hero-facts dt {
+  display: flex;
+  align-items: baseline;
+  gap: 4px;
+  margin-bottom: 7px;
+  font-family: var(--display);
+  font-size: clamp(2.5rem, 4vw, 4.1rem);
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.045em;
+  line-height: 0.95;
+}
+
+.hero-facts dt small {
+  color: var(--muted);
+  font-family: var(--sans);
+  font-size: 0.28em;
+  font-weight: 600;
+  letter-spacing: 0;
+}
+
+.hero-facts dd {
+  margin: 0;
+  color: var(--muted);
+  font-family: var(--mono);
+  font-size: 11px;
+  line-height: 1.5;
+}
+
+.hero-watermark {
+  position: absolute;
+  z-index: -1;
+  right: 1vw;
+  bottom: -0.24em;
+  color: rgba(18, 24, 38, 0.038);
+  font-family: var(--display);
+  font-size: clamp(12rem, 34vw, 32rem);
+  font-weight: 700;
+  letter-spacing: -0.09em;
+  line-height: 1;
+  pointer-events: none;
+  user-select: none;
+}
+
+.hero-ring {
+  position: absolute;
+  z-index: -1;
+  top: 17%;
+  right: 4.5vw;
+  width: clamp(80px, 10vw, 150px);
+  height: clamp(80px, 10vw, 150px);
+  border: 14px solid rgba(217, 79, 27, 0.08);
+  border-radius: 50%;
+  pointer-events: none;
+}
+
+/* ---------- shared section ---------- */
+
+.section {
+  position: relative;
+  padding: clamp(84px, 10vw, 140px) 0;
+}
+
+.section-head {
+  display: grid;
+  grid-template-columns: 68px minmax(0, 1fr);
+  column-gap: 24px;
+  row-gap: 6px;
+  align-items: start;
+  margin-bottom: 40px;
+  padding-top: 22px;
+  border-top: 1px solid var(--line-strong);
+}
+
+.section-num {
+  padding-top: 5px;
+  color: var(--ink);
+  font-family: var(--mono);
+  font-size: 12px;
+  letter-spacing: 0.04em;
+  line-height: 1;
+}
+
+.section-head-copy {
+  max-width: 900px;
+}
+
+.section h2,
+.december h2 {
+  margin: 0.25em 0 0.27em;
+  font-family: var(--display);
+  font-size: clamp(2.75rem, 5.6vw, 5rem);
+  font-weight: 550;
+  letter-spacing: -0.046em;
+  line-height: 1.02;
+}
+
+.section-lede {
+  max-width: 44em;
+  margin: 0;
+  color: var(--ink-2);
+  font-size: clamp(15.5px, 1.25vw, 17px);
+  line-height: 1.82;
+}
+
+.reveal {
+  transition: opacity 0.7s ease, transform 0.7s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+.js .reveal {
+  opacity: 0;
+  transform: translateY(24px);
+}
+
+.js .reveal.inview {
+  opacity: 1;
+  transform: none;
+}
+
+/* ---------- track section ---------- */
+
+.track-section {
+  background: linear-gradient(180deg, #efe6d4 0%, var(--paper) 23%, var(--paper) 100%);
+}
+
+.track-app {
+  overflow: hidden;
+  border: 1px solid var(--line-strong);
+  border-radius: 22px;
+  background: var(--paper-light);
+  box-shadow: 10px 13px 0 rgba(18, 24, 38, 0.065);
+}
+
+.track-tabs {
+  display: flex;
+  gap: 6px;
+  padding: 9px;
+  overflow-x: auto;
+  background: #ede4d1;
+  border-bottom: 1px solid var(--line);
+  scrollbar-width: none;
+}
+
+.track-tabs::-webkit-scrollbar {
+  display: none;
+}
+
+.track-tab {
+  position: relative;
+  display: flex;
+  flex: 1 0 136px;
+  flex-direction: column;
+  gap: 3px;
+  align-items: flex-start;
+  padding: 11px 15px 12px;
+  border: 0;
+  border-radius: 12px;
+  background: transparent;
+  color: var(--ink);
+  text-align: left;
+  cursor: pointer;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.track-tab:hover {
+  background: rgba(255, 255, 255, 0.45);
+}
+
+.track-tab[aria-pressed="true"] {
+  background: var(--ink);
+  color: var(--paper-light);
+}
+
+.track-tab::before {
+  position: absolute;
+  right: 14px;
+  bottom: 9px;
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: var(--tab-color, var(--blue));
+  content: "";
+  opacity: 0;
+  transition: opacity 0.2s ease;
+}
+
+.track-tab[aria-pressed="true"]::before {
+  opacity: 1;
+}
+
+.tab-name {
+  font-size: 13px;
+  font-weight: 650;
+  letter-spacing: 0.015em;
+  line-height: 1.3;
+}
+
+.tab-bench {
+  color: var(--muted);
+  font-family: var(--mono);
+  font-size: 10.5px;
+  line-height: 1.3;
+}
+
+.track-tab[aria-pressed="true"] .tab-bench {
+  color: rgba(243, 237, 223, 0.55);
+}
+
+.track-layout {
+  display: grid;
+  grid-template-columns: minmax(250px, 0.74fr) minmax(0, 1.6fr);
+  column-gap: clamp(26px, 4vw, 58px);
+  align-items: stretch;
+  padding: 34px clamp(22px, 3.5vw, 44px) 16px;
+}
+
+.track-info {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+}
+
+.track-type {
+  margin: 5px 0 7px;
+  color: var(--muted);
+  font-family: var(--mono);
+  font-size: 10.5px;
+  letter-spacing: 0.04em;
+  line-height: 1.5;
+  text-transform: uppercase;
+}
+
+#trackName {
+  margin: 0 0 13px;
+  color: var(--ink);
+  font-family: var(--display);
+  font-size: clamp(2.25rem, 3.7vw, 3.65rem);
+  font-weight: 550;
+  letter-spacing: -0.045em;
+  line-height: 0.98;
+  overflow-wrap: anywhere;
+}
+
+.track-blurb {
+  max-width: 24em;
+  margin: 0;
+  color: var(--ink-2);
+  font-size: 14.5px;
+  line-height: 1.72;
+}
+
+.readout {
+  margin-top: auto;
+  padding-top: 25px;
+  border-top: 1px solid var(--line);
+}
+
+.readout-meta {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  color: var(--muted);
+  font-family: var(--mono);
+  font-size: 10.5px;
+  line-height: 1.4;
+}
+
+.readout-meta span:last-child {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.readout-value {
+  display: flex;
+  align-items: baseline;
+  margin: 12px 0 7px;
+  color: var(--track);
+  font-family: var(--display);
+  font-size: clamp(4.8rem, 7.5vw, 7.3rem);
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.065em;
+  line-height: 0.82;
+}
+
+.readout-value small {
+  margin-left: 0.07em;
+  font-family: var(--sans);
+  font-size: 0.22em;
+  font-weight: 600;
+  letter-spacing: 0;
+}
+
+.readout-delta {
+  margin: 0;
+  color: var(--muted);
+  font-size: 12px;
+  letter-spacing: 0.005em;
+  line-height: 1.5;
+}
+
+.chart-col {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+}
+
+.chart-head {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 4px 3px 0;
+  color: var(--muted);
+  font-family: var(--mono);
+  font-size: 10px;
+  letter-spacing: 0.035em;
+  line-height: 1.4;
+}
+
+.chart-head span:last-child {
+  color: var(--muted);
+  text-align: right;
+}
+
+.chart-wrap {
+  display: flex;
+  flex: 1;
+  align-items: center;
+  min-height: 300px;
+  margin-top: 1px;
+}
+
+.chart-wrap svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+}
+
+.chart-wrap text {
+  pointer-events: none;
+  user-select: none;
+}
+
+.chart-grid {
+  stroke: rgba(18, 24, 38, 0.105);
+  stroke-width: 1;
+}
+
+.chart-axis {
+  fill: var(--muted);
+  font-family: var(--mono);
+  font-size: 10px;
+}
+
+.chart-ghost {
+  fill: none;
+  opacity: 0.13;
+  stroke: var(--track);
+  stroke-dasharray: 3 6;
+  stroke-linecap: round;
+  stroke-width: 1.6;
+}
+
+.chart-area {
+  opacity: 1;
+}
+
+.chart-line {
+  fill: none;
+  stroke: var(--track);
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-width: 3.3;
+}
+
+.chart-cursor {
+  stroke: var(--track);
+  stroke-dasharray: 2 5;
+  stroke-width: 1;
+  opacity: 0.48;
+}
+
+.chart-dot {
+  fill: var(--paper-light);
+  stroke: var(--track);
+  stroke-width: 2.6;
+  transition: r 0.18s ease, opacity 0.25s ease;
+}
+
+.chart-dot.is-future {
+  opacity: 0.35;
+}
+
+.chart-dot.is-active {
+  fill: var(--track);
+  stroke: var(--paper-light);
+  stroke-width: 2.8;
+}
+
+.chart-value {
+  fill: var(--ink);
+  font-family: var(--sans);
+  font-size: 15px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  paint-order: stroke;
+  stroke: var(--paper-light);
+  stroke-linejoin: round;
+  stroke-width: 4px;
+  transition: opacity 0.25s ease;
+}
+
+.chart-value.is-future {
+  opacity: 0.3;
+}
+
+.chart-value.is-active {
+  fill: var(--track);
+}
+
+.chart-date {
+  fill: var(--muted);
+  font-family: var(--mono);
+  font-size: 10px;
+  transition: fill 0.2s ease, opacity 0.25s ease;
+}
+
+.chart-date.is-future {
+  opacity: 0.45;
+}
+
+.chart-date.is-active {
+  fill: var(--ink);
+  font-weight: 700;
+}
+
+.chart-point-hit {
+  cursor: pointer;
+  fill: transparent;
+  pointer-events: all;
+}
+
+.track-controls {
+  display: flex;
+  align-items: center;
+  gap: clamp(14px, 2.2vw, 26px);
+  margin-top: 3px;
+  padding: 14px clamp(22px, 3.5vw, 44px) 16px;
+  border-top: 1px solid var(--line);
+}
+
+.play-btn {
+  display: inline-flex;
+  flex: 0 0 auto;
+  align-items: center;
+  gap: 9px;
+  min-height: 42px;
+  padding: 9px 17px 9px 10px;
+  border: 0;
+  border-radius: 999px;
+  background: var(--ink);
+  color: var(--paper-light);
+  font-size: 12.5px;
+  font-weight: 600;
+  letter-spacing: 0.015em;
+  line-height: 1.2;
+  cursor: pointer;
+  transition: background-color 0.2s ease, transform 0.2s ease;
+}
+
+.play-btn:hover {
+  background: var(--blue);
+  transform: translateY(-1px);
+}
+
+.play-btn[aria-pressed="true"] {
+  background: var(--track);
+}
+
+.play-icon {
+  display: grid;
+  width: 24px;
+  height: 24px;
+  place-items: center;
+  border-radius: 50%;
+  background: rgba(243, 237, 223, 0.16);
+  font-family: var(--sans);
+  font-size: 9px;
+  line-height: 1;
+}
+
+.scrubber {
+  display: flex;
+  min-width: 0;
+  flex: 1;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.scrubber input[type="range"] {
+  width: 100%;
+  height: 28px;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+  -webkit-appearance: none;
+  appearance: none;
+}
+
+.scrubber input[type="range"]:focus-visible {
+  outline-offset: 2px;
+}
+
+.scrubber input[type="range"]::-webkit-slider-runnable-track {
+  width: 100%;
+  height: 4px;
+  border-radius: 999px;
+  background: linear-gradient(90deg, var(--track) var(--p, 100%), rgba(18, 24, 38, 0.14) var(--p, 100%));
+}
+
+.scrubber input[type="range"]::-webkit-slider-thumb {
+  width: 18px;
+  height: 18px;
+  margin-top: -7px;
+  border: 3px solid var(--track);
+  border-radius: 50%;
+  background: var(--paper-light);
+  box-shadow: 0 0 0 3px var(--paper-light);
+  -webkit-appearance: none;
+  appearance: none;
+}
+
+.scrubber input[type="range"]::-moz-range-track {
+  height: 4px;
+  border-radius: 999px;
+  background: rgba(18, 24, 38, 0.14);
+}
+
+.scrubber input[type="range"]::-moz-range-progress {
+  height: 4px;
+  border-radius: 999px;
+  background: var(--track);
+}
+
+.scrubber input[type="range"]::-moz-range-thumb {
+  width: 13px;
+  height: 13px;
+  border: 3px solid var(--track);
+  border-radius: 50%;
+  background: var(--paper-light);
+  box-shadow: 0 0 0 3px var(--paper-light);
+}
+
+.scrub-ends {
+  display: flex;
+  justify-content: space-between;
+  padding: 0 2px;
+  color: var(--muted);
+  font-family: var(--mono);
+  font-size: 9.5px;
+  line-height: 1;
+}
+
+.track-note {
+  display: flex;
+  align-items: flex-start;
+  gap: 11px;
+  margin: 0;
+  padding: 17px clamp(22px, 3.5vw, 44px) 23px;
+  border-top: 1px solid var(--line);
+  color: var(--muted);
+  font-size: 11.5px;
+  line-height: 1.65;
+}
+
+.note-label {
+  display: inline-block;
+  flex: 0 0 auto;
+  padding: 2px 7px;
+  border: 1px solid var(--line-strong);
+  border-radius: 999px;
+  color: var(--ink);
+  font-family: var(--mono);
+  font-size: 9px;
+  letter-spacing: 0.06em;
+  line-height: 1.5;
+}
+
+/* ---------- december ---------- */
+
+.december {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  padding: clamp(84px, 10vw, 140px) 0;
+  background:
+    radial-gradient(circle at 92% 4%, rgba(52, 84, 232, 0.67), transparent 35%),
+    linear-gradient(145deg, #101725 0%, #101827 56%, #17223a 100%);
+  color: var(--paper-light);
+}
+
+.december-orb {
+  position: absolute;
+  z-index: -1;
+  top: -14vw;
+  right: -10vw;
+  width: 42vw;
+  height: 42vw;
+  border: 1px solid rgba(243, 237, 223, 0.12);
+  border-radius: 50%;
+  box-shadow: 0 0 0 6vw rgba(243, 237, 223, 0.02), 0 0 0 12vw rgba(52, 84, 232, 0.045);
+  pointer-events: none;
+}
+
+.section-head--dark {
+  border-top-color: rgba(243, 237, 223, 0.28);
+}
+
+.section-head--dark .section-num,
+.section-head--dark .eyebrow {
+  color: rgba(243, 237, 223, 0.7);
+}
+
+.section-head--dark h2 {
+  color: var(--paper-light);
+}
+
+.section-head--dark .section-lede {
+  color: rgba(243, 237, 223, 0.68);
+}
+
+.section-head--dark {
+  grid-template-columns: 68px minmax(0, 1fr) auto;
+}
+
+.perfect {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  align-self: start;
+  padding: 11px 18px 12px 17px;
+  border: 1px solid rgba(243, 237, 223, 0.27);
+  border-radius: 16px;
+  background: rgba(243, 237, 223, 0.05);
+  transform: rotate(2.5deg);
+}
+
+.perfect strong {
+  color: var(--orange-bright);
+  font-family: var(--display);
+  font-size: clamp(2.6rem, 4.3vw, 4.4rem);
+  font-weight: 500;
+  letter-spacing: -0.045em;
+  line-height: 0.82;
+}
+
+.perfect strong span {
+  margin-left: 0.03em;
+  font-family: var(--sans);
+  font-size: 0.25em;
+  font-weight: 500;
+  letter-spacing: 0;
+}
+
+.perfect small {
+  color: rgba(243, 237, 223, 0.6);
+  font-size: 10.5px;
+  line-height: 1.45;
+}
+
+.jump-board {
+  border-top: 1px solid rgba(243, 237, 223, 0.23);
+}
+
+.jump-legend {
+  display: flex;
+  justify-content: space-between;
+  gap: 20px;
+  padding: 13px 0 14px;
+  color: rgba(243, 237, 223, 0.62);
+  font-family: var(--mono);
+  font-size: 10px;
+  letter-spacing: 0.025em;
+  line-height: 1.4;
+}
+
+.legend-swatch {
+  display: inline-block;
+  width: 17px;
+  height: 2px;
+  margin: 0 5px 2px 0;
+  border-radius: 2px;
+  vertical-align: middle;
+}
+
+.legend-swatch.old {
+  background: rgba(243, 237, 223, 0.38);
+}
+
+.legend-swatch.new {
+  background: #7da0ff;
+}
+
+.jump-row {
+  display: grid;
+  grid-template-columns: 34px minmax(0, 1.1fr) minmax(250px, 1.25fr) minmax(178px, auto);
+  gap: 19px;
+  align-items: center;
+  padding: 23px 0;
+  border-top: 1px solid rgba(243, 237, 223, 0.15);
+}
+
+.jump-index {
+  align-self: start;
+  padding-top: 5px;
+  color: rgba(243, 237, 223, 0.5);
+  font-family: var(--mono);
+  font-size: 10px;
+  line-height: 1;
+}
+
+.jump-name h3 {
+  margin: 0 0 6px;
+  color: var(--paper-light);
+  font-size: clamp(19px, 1.85vw, 25px);
+  font-weight: 600;
+  letter-spacing: -0.025em;
+  line-height: 1.2;
+}
+
+.jump-name p {
+  max-width: 27em;
+  margin: 0;
+  color: rgba(243, 237, 223, 0.55);
+  font-size: 12.5px;
+  line-height: 1.6;
+}
+
+.jump-bars {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.bar-row {
+  display: grid;
+  grid-template-columns: 31px minmax(0, 1fr);
+  gap: 9px;
+  align-items: center;
+}
+
+.bar-row > span {
+  color: rgba(243, 237, 223, 0.55);
+  font-family: var(--mono);
+  font-size: 9.5px;
+  line-height: 1.2;
+}
+
+.bar-track {
+  height: 7px;
+  overflow: hidden;
+  border-radius: 999px;
+  background: rgba(243, 237, 223, 0.09);
+}
+
+.bar-fill {
+  display: block;
+  width: calc(var(--v) * 1%);
+  height: 100%;
+  border-radius: inherit;
+  transform-origin: left center;
+}
+
+.bar-fill--old {
+  background: rgba(243, 237, 223, 0.35);
+}
+
+.bar-fill--new {
+  background: linear-gradient(90deg, #4c70fc, #a4c0ff);
+}
+
+.js .bar-fill {
+  transform: scaleX(0);
+  transition: transform 1.05s cubic-bezier(0.2, 0.75, 0.2, 1);
+  transition-delay: var(--d, 0s);
+}
+
+.js .jump-board.inview .bar-fill {
+  transform: scaleX(1);
+}
+
+.jump-score {
+  min-width: 0;
+  text-align: right;
+}
+
+.score-line {
+  display: flex;
+  justify-content: flex-end;
+  align-items: baseline;
+  gap: 8px;
+  white-space: nowrap;
+}
+
+.score-old {
+  color: rgba(243, 237, 223, 0.46);
+  font-family: var(--display);
+  font-size: clamp(1.3rem, 2vw, 1.75rem);
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.03em;
+}
+
+.score-to {
+  color: rgba(243, 237, 223, 0.3);
+  font-size: 14px;
+}
+
+.score-new {
+  color: var(--paper-light);
+  font-family: var(--display);
+  font-size: clamp(2.25rem, 3.4vw, 3.4rem);
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.045em;
+  line-height: 0.9;
+}
+
+.delta-line {
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+  margin-top: 7px;
+  color: var(--orange-bright);
+  font-family: var(--mono);
+  font-size: 10px;
+  line-height: 1.4;
+}
+
+.delta-line span:last-child {
+  color: rgba(243, 237, 223, 0.42);
+}
+
+.december-notes {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 28px 46px;
+  margin-top: 20px;
+  padding-top: 24px;
+  border-top: 1px solid rgba(243, 237, 223, 0.23);
+}
+
+.december-notes p {
+  margin: 0;
+  color: rgba(243, 237, 223, 0.55);
+  font-size: 11.5px;
+  line-height: 1.75;
+}
+
+.december-notes p:last-child {
+  grid-column: 1 / -1;
+}
+
+.december-notes .note-label {
+  margin-right: 9px;
+  border-color: rgba(243, 237, 223, 0.25);
+  color: rgba(243, 237, 223, 0.84);
+}
+
+/* ---------- timeline ---------- */
+
+.timeline-section {
+  padding-bottom: clamp(66px, 8vw, 110px);
+}
+
+.release-list {
+  --date-col: 92px;
+  --marker-col: 18px;
+  --col-gap: 22px;
+  position: relative;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.release-list::before {
+  position: absolute;
+  top: 30px;
+  bottom: 34px;
+  left: calc(var(--date-col) + var(--col-gap) + var(--marker-col) / 2);
+  width: 1px;
+  background: var(--line);
+  content: "";
+}
+
+.release {
+  display: grid;
+  grid-template-columns: var(--date-col) var(--marker-col) minmax(0, 1fr);
+  column-gap: var(--col-gap);
+}
+
+.release-date {
+  padding-top: 16px;
+  text-align: right;
+}
+
+.release-date time {
+  display: block;
+  color: var(--ink);
+  font-family: var(--display);
+  font-size: 25px;
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.035em;
+  line-height: 1;
+}
+
+.release-date span {
+  display: block;
+  margin-top: 8px;
+  color: var(--muted);
+  font-family: var(--mono);
+  font-size: 9.5px;
+  line-height: 1;
+  letter-spacing: 0.03em;
+}
+
+.release-marker {
+  position: relative;
+  min-height: 100%;
+}
+
+.release-marker::after {
+  position: absolute;
+  top: 20px;
+  left: 50%;
+  width: 11px;
+  height: 11px;
+  border: 2px solid var(--tone);
+  border-radius: 50%;
+  background: var(--paper);
+  box-shadow: 0 0 0 5px var(--paper);
+  content: "";
+  transform: translateX(-50%);
+}
+
+.release:last-child .release-marker::after {
+  background: var(--tone);
+}
+
+.release-card {
+  padding: 17px 0 37px;
+  border-top: 1px solid var(--line);
+}
+
+.release-top {
+  margin-bottom: 6px;
+}
+
+.release-tag {
+  display: inline-block;
+  color: var(--tone);
+  font-family: var(--mono);
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.045em;
+  line-height: 1.4;
+  text-transform: uppercase;
+}
+
+.release h3 {
+  margin: 0 0 10px;
+  color: var(--ink);
+  font-family: var(--display);
+  font-size: clamp(1.8rem, 2.8vw, 2.65rem);
+  font-weight: 550;
+  letter-spacing: -0.035em;
+  line-height: 1.1;
+  overflow-wrap: anywhere;
+}
+
+.release h3 a {
+  text-decoration: none;
+}
+
+.release h3 a:hover {
+  color: var(--blue);
+}
+
+.ext {
+  display: inline-block;
+  margin-left: 0.1em;
+  color: var(--muted);
+  font-family: var(--sans);
+  font-size: 0.46em;
+  font-weight: 500;
+  letter-spacing: 0;
+  vertical-align: 0.35em;
+}
+
+.release-card > p {
+  max-width: 56em;
+  margin: 0 0 15px;
+  color: var(--ink-2);
+  font-size: 14.5px;
+  line-height: 1.8;
+}
+
+.release-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+}
+
+.timeline-scope {
+  display: flex;
+  align-items: flex-start;
+  gap: 11px;
+  max-width: 60em;
+  margin: 4px 0 0 calc(var(--date-col) + var(--col-gap) + var(--marker-col) + var(--col-gap));
+  padding-top: 17px;
+  border-top: 1px solid var(--line);
+  color: var(--muted);
+  font-size: 11.5px;
+  line-height: 1.65;
+}
+
+.release-chips span {
+  padding: 4px 10px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  color: var(--ink-2);
+  font-family: var(--mono);
+  font-size: 10px;
+  line-height: 1.5;
+  white-space: nowrap;
+}
+
+/* ---------- shifts ---------- */
+
+.shifts-section {
+  padding-top: 0;
+}
+
+.shift-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.shift-card {
+  display: flex;
+  min-height: 380px;
+  flex-direction: column;
+  padding: 25px 25px 24px;
+  border: 1px solid var(--line);
+  border-radius: 20px;
+  background: #f8f2e7;
+}
+
+.shift-card--blue {
+  border-color: rgba(52, 84, 232, 0.24);
+  background: #e9edff;
+}
+
+.shift-card--ink {
+  border-color: var(--ink);
+  background: var(--ink);
+  color: var(--paper-light);
+}
+
+.shift-label {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  margin: 0 0 44px;
+  color: var(--muted);
+  font-family: var(--mono);
+  font-size: 10px;
+  letter-spacing: 0.05em;
+  line-height: 1.4;
+  text-transform: uppercase;
+}
+
+.shift-label span {
+  color: inherit;
+  opacity: 0.7;
+}
+
+.shift-card--ink .shift-label {
+  color: rgba(243, 237, 223, 0.68);
+}
+
+.shift-big {
+  margin: 0 0 23px;
+  color: var(--ink);
+  font-family: var(--display);
+  font-size: clamp(2.2rem, 3.7vw, 3.8rem);
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.055em;
+  line-height: 0.88;
+}
+
+.shift-big span {
+  color: var(--orange);
+  font-family: var(--sans);
+  font-size: 0.48em;
+  letter-spacing: 0;
+  vertical-align: 0.15em;
+}
+
+.shift-chain {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  margin: 0 0 25px;
+  color: var(--blue);
+  font-family: var(--display);
+  font-size: clamp(2rem, 3.1vw, 3.3rem);
+  font-weight: 500;
+  letter-spacing: -0.045em;
+  line-height: 1;
+}
+
+.shift-chain i {
+  color: var(--blue-bright);
+  font-family: var(--sans);
+  font-size: 0.45em;
+  font-style: normal;
+  letter-spacing: 0;
+}
+
+.shift-efficiency {
+  display: flex;
+  gap: 22px;
+  margin: 0 0 24px;
+  color: var(--paper-light);
+  font-family: var(--mono);
+  font-size: 12px;
+  letter-spacing: 0.03em;
+  line-height: 1.2;
+}
+
+.shift-efficiency span {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+}
+
+.shift-efficiency strong {
+  color: var(--orange-bright);
+  font-family: var(--display);
+  font-size: clamp(2.5rem, 4vw, 4rem);
+  font-weight: 500;
+  letter-spacing: -0.06em;
+  line-height: 0.8;
+}
+
+.shift-card h3 {
+  margin: 0 0 13px;
+  font-family: var(--display);
+  font-size: clamp(1.75rem, 2.4vw, 2.35rem);
+  font-weight: 550;
+  letter-spacing: -0.04em;
+  line-height: 1.08;
+}
+
+.shift-card > p:not(.shift-label):not(.shift-foot):not(.shift-big):not(.shift-chain):not(.shift-efficiency) {
+  margin: 0 0 24px;
+  color: var(--ink-2);
+  font-size: 13.5px;
+  line-height: 1.75;
+}
+
+.shift-card--ink > p:not(.shift-label):not(.shift-foot):not(.shift-efficiency) {
+  color: rgba(243, 237, 223, 0.72);
+}
+
+.shift-foot {
+  margin: auto 0 0;
+  padding-top: 15px;
+  border-top: 1px solid var(--line);
+  color: var(--muted);
+  font-size: 11px;
+  line-height: 1.6;
+}
+
+.shift-card--blue .shift-foot {
+  border-top-color: rgba(52, 84, 232, 0.2);
+}
+
+.shift-card--ink .shift-foot {
+  border-top-color: rgba(243, 237, 223, 0.18);
+  color: rgba(243, 237, 223, 0.62);
+}
+
+/* ---------- sources ---------- */
+
+.sources {
+  padding: clamp(76px, 9vw, 120px) 0 30px;
+  border-top: 1px solid var(--line-strong);
+  background: #eee5d3;
+}
+
+.sources-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+  gap: clamp(36px, 8vw, 110px);
+  align-items: start;
+}
+
+.sources h2 {
+  margin: 0.24em 0 0.3em;
+  font-family: var(--display);
+  font-size: clamp(2.6rem, 4.6vw, 4.25rem);
+  font-weight: 550;
+  letter-spacing: -0.045em;
+  line-height: 1;
+}
+
+.sources-intro > p:not(.eyebrow) {
+  max-width: 35em;
+  margin: 0 0 12px;
+  color: var(--ink-2);
+  font-size: 13.5px;
+  line-height: 1.8;
+}
+
+.source-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.source-list li {
+  border-bottom: 1px solid var(--line);
+}
+
+.source-list li:first-child {
+  border-top: 1px solid var(--line);
+}
+
+.source-list a {
+  display: flex;
+  gap: 14px;
+  align-items: baseline;
+  padding: 14px 0;
+  color: var(--ink);
+  font-size: 13px;
+  line-height: 1.55;
+  text-decoration: none;
+}
+
+.source-list a:hover {
+  color: var(--blue);
+}
+
+.source-list a > span:first-child {
+  flex: 0 0 60px;
+  color: var(--muted);
+  font-family: var(--mono);
+  font-size: 10px;
+  letter-spacing: 0.015em;
+}
+
+.source-list a > span:last-child {
+  margin-left: auto;
+  color: var(--muted);
+}
+
+.footer-bottom {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 10px 24px;
+  margin-top: clamp(56px, 8vw, 104px);
+  padding-top: 19px;
+  border-top: 1px solid var(--line);
+  color: var(--muted);
+  font-family: var(--mono);
+  font-size: 10px;
+  letter-spacing: 0.03em;
+  line-height: 1.5;
+}
+
+.footer-bottom a {
+  text-decoration: none;
+}
+
+.footer-bottom a:hover {
+  color: var(--blue);
+}
+
+
+
+/* ---------- v2: reading progress & mobile navigation ---------- */
+
+[hidden] {
+  display: none !important;
+}
+
+.read-progress {
+  position: absolute;
+  right: 0;
+  bottom: -1px;
+  left: 0;
+  height: 2px;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.read-progress span {
+  display: block;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, var(--blue), var(--orange-bright));
+  transform: scaleX(0);
+  transform-origin: left center;
+  will-change: transform;
+}
+
+.nav-toggle {
+  display: none;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 8px 6px 12px;
+  border: 1px solid var(--line-strong);
+  border-radius: 999px;
+  background: transparent;
+  color: var(--ink);
+  font-family: var(--mono);
+  font-size: 10px;
+  letter-spacing: 0.03em;
+  line-height: 1.2;
+  cursor: pointer;
+}
+
+.nav-toggle-icon {
+  display: inline-flex;
+  width: 16px;
+  height: 10px;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.nav-toggle-icon i {
+  display: block;
+  height: 1.5px;
+  border-radius: 99px;
+  background: currentColor;
+  transition: transform 0.2s ease, opacity 0.2s ease;
+}
+
+.nav-toggle[aria-expanded="true"] .nav-toggle-icon i:first-child {
+  transform: translateY(4.25px) rotate(45deg);
+}
+
+.nav-toggle[aria-expanded="true"] .nav-toggle-icon i:last-child {
+  transform: translateY(-4.25px) rotate(-45deg);
+}
+
+.mobile-nav {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  display: none;
+  width: 100%;
+  padding: 6px 0 10px;
+  border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+  background: rgba(248, 242, 231, 0.985);
+  box-shadow: 0 22px 42px rgba(18, 24, 38, 0.14);
+  -webkit-backdrop-filter: blur(16px);
+  backdrop-filter: blur(16px);
+}
+
+.mobile-nav a {
+  display: flex;
+  align-items: baseline;
+  gap: 14px;
+  padding: 13px clamp(20px, 4vw, 32px);
+  border-top: 1px solid var(--line);
+  color: var(--ink);
+  font-size: 14.5px;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.mobile-nav a:first-child {
+  border-top: 0;
+}
+
+.mobile-nav a span {
+  color: var(--muted);
+  font-family: var(--mono);
+  font-size: 9.5px;
+  font-weight: 500;
+  letter-spacing: 0.04em;
+}
+
+.mobile-nav a:hover {
+  color: var(--blue);
+}
+
+/* ---------- v2: latest 1214 scorecard ---------- */
+
+.latest-read {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  max-width: 68em;
+  margin: -15px 0 22px;
+  padding: 14px 17px 15px;
+  border: 1px solid rgba(243, 237, 223, 0.17);
+  border-left: 2px solid var(--orange-bright);
+  border-radius: 0 13px 13px 0;
+  background: rgba(243, 237, 223, 0.045);
+  color: rgba(243, 237, 223, 0.78);
+  font-size: 12.5px;
+  line-height: 1.75;
+}
+
+.latest-read .note-label {
+  margin-top: 2px;
+  border-color: rgba(243, 237, 223, 0.25);
+  color: rgba(243, 237, 223, 0.86);
+}
+
+.latest-read b {
+  color: var(--paper-light);
+  font-weight: 700;
+}
+
+.latest-switch {
+  display: inline-flex;
+  gap: 4px;
+  margin: 0 0 18px;
+  padding: 4px;
+  border: 1px solid rgba(243, 237, 223, 0.17);
+  border-radius: 999px;
+  background: rgba(243, 237, 223, 0.055);
+}
+
+.latest-tab {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 8px;
+  padding: 10px 16px 9px;
+  border: 0;
+  border-radius: 999px;
+  background: transparent;
+  color: rgba(243, 237, 223, 0.67);
+  font-size: 12.5px;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+  line-height: 1.2;
+  cursor: pointer;
+  transition: background-color 0.22s ease, color 0.22s ease;
+}
+
+.latest-tab small {
+  font-family: var(--mono);
+  font-size: 9px;
+  font-weight: 500;
+  letter-spacing: 0.025em;
+  opacity: 0.58;
+}
+
+.latest-tab:hover {
+  color: var(--paper-light);
+}
+
+.latest-tab[aria-selected="true"] {
+  background: var(--paper-light);
+  color: var(--ink);
+}
+
+.latest-tab[aria-selected="true"] small {
+  opacity: 0.52;
+}
+
+.latest-tab:focus-visible {
+  outline-color: var(--blue-bright);
+}
+
+.leaderboard-panel {
+  border-top: 1px solid rgba(243, 237, 223, 0.23);
+}
+
+.leaderboard-head {
+  display: flex;
+  justify-content: space-between;
+  gap: 20px;
+  align-items: baseline;
+  padding: 14px 0 14px;
+  color: rgba(243, 237, 223, 0.48);
+  font-family: var(--mono);
+  font-size: 10px;
+  letter-spacing: 0.015em;
+  line-height: 1.5;
+}
+
+.leaderboard-head p {
+  margin: 0;
+}
+
+.leaderboard-head p:first-child {
+  color: rgba(243, 237, 223, 0.8);
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
+
+.leaderboard-head p:last-child {
+  text-align: right;
+}
+
+.swipe-hint {
+  display: none;
+  color: var(--orange-bright);
+  white-space: nowrap;
+}
+
+.leaderboard-scroll {
+  overflow-x: auto;
+  border: 1px solid rgba(243, 237, 223, 0.15);
+  border-radius: 14px;
+  background: rgba(243, 237, 223, 0.022);
+  -webkit-overflow-scrolling: touch;
+  scrollbar-color: rgba(243, 237, 223, 0.25) transparent;
+  scrollbar-width: thin;
+}
+
+.leaderboard-scroll:focus-visible {
+  outline: 2px solid var(--blue-bright);
+  outline-offset: 4px;
+}
+
+.leaderboard {
+  width: 100%;
+  min-width: 880px;
+  border-collapse: separate;
+  border-spacing: 0;
+  color: rgba(243, 237, 223, 0.68);
+  font-size: 12px;
+  font-variant-numeric: tabular-nums;
+  line-height: 1.35;
+}
+
+.leaderboard th,
+.leaderboard td {
+  padding: 15px 12px;
+  border-bottom: 1px solid rgba(243, 237, 223, 0.1);
+  text-align: right;
+  vertical-align: middle;
+}
+
+.leaderboard thead th {
+  padding-top: 17px;
+  padding-bottom: 13px;
+  border-bottom-color: rgba(243, 237, 223, 0.2);
+  color: rgba(243, 237, 223, 0.57);
+  font-size: 10.5px;
+  font-weight: 500;
+  letter-spacing: 0.015em;
+  line-height: 1.4;
+  vertical-align: bottom;
+}
+
+.leaderboard thead th small {
+  display: block;
+  margin-top: 3px;
+  color: rgba(243, 237, 223, 0.34);
+  font-family: var(--mono);
+  font-size: 8.5px;
+  letter-spacing: 0.01em;
+}
+
+.leaderboard thead th.lb-bench-head {
+  text-align: left;
+}
+
+.leaderboard thead th.lb-ds {
+  border-radius: 9px 9px 0 0;
+  color: #eff3ff;
+  font-weight: 600;
+}
+
+.leaderboard tbody th {
+  padding-left: 14px;
+  text-align: left;
+  vertical-align: top;
+}
+
+.lb-name {
+  display: block;
+  color: var(--paper-light);
+  font-size: 14px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  line-height: 1.3;
+}
+
+.leaderboard tbody th small {
+  display: block;
+  margin-top: 3px;
+  color: rgba(243, 237, 223, 0.42);
+  font-size: 10px;
+  font-weight: 400;
+  line-height: 1.45;
+}
+
+.leaderboard tbody td.lb-ds {
+  background: rgba(52, 84, 232, 0.24);
+  color: #f0f4ff;
+  font-size: 16px;
+  font-weight: 700;
+}
+
+.leaderboard tbody tr:last-child td.lb-ds {
+  border-radius: 0 0 9px 9px;
+}
+
+.leaderboard tbody td.is-top {
+  color: #fff;
+  font-weight: 800;
+}
+
+.leaderboard tbody td.is-top::before {
+  margin-right: 3px;
+  color: var(--orange-bright);
+  content: "▲";
+  font-size: 7px;
+  vertical-align: 0.15em;
+}
+
+.leaderboard tbody tr:last-child th,
+.leaderboard tbody tr:last-child td {
+  border-bottom: 0;
+}
+
+.leaderboard .rank-cell {
+  padding-right: 10px;
+  padding-left: 8px;
+  text-align: center;
+  white-space: nowrap;
+}
+
+.rank-num {
+  color: var(--paper-light);
+  font-family: var(--display);
+  font-size: 23px;
+  font-weight: 500;
+  letter-spacing: -0.035em;
+  line-height: 1;
+}
+
+.rank-cell small {
+  color: rgba(243, 237, 223, 0.36);
+  font-family: var(--mono);
+  font-size: 8.5px;
+}
+
+.rank-cell--one .rank-num {
+  color: var(--orange-bright);
+}
+
+.leaderboard-foot {
+  margin: 12px 0 0;
+  color: rgba(243, 237, 223, 0.43);
+  font-size: 10.5px;
+  line-height: 1.65;
+}
+
+.leaderboard-foot a {
+  color: rgba(243, 237, 223, 0.7);
+  text-underline-offset: 0.22em;
+}
+
+.leaderboard-foot a:hover {
+  color: var(--blue-bright);
+}
+
+.scope-line {
+  display: flex;
+  align-items: flex-start;
+  gap: 11px;
+  max-width: 52em;
+  margin: -14px 0 24px;
+  color: var(--muted);
+  font-size: 12px;
+  line-height: 1.65;
+}
+
+/* ---------- motion ---------- */
+
+@keyframes grow-bar {
+  from { transform: scaleX(0); }
+  to { transform: scaleX(1); }
+}
+
+@keyframes card-in {
+  from { opacity: 0; transform: translateY(24px) rotate(2.2deg); }
+  to { opacity: 1; transform: translateY(0) rotate(1.25deg); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-delay: 0ms !important;
+    transition-duration: 0.01ms !important;
+  }
+
+  .js .reveal {
+    opacity: 1;
+    transform: none;
+  }
+
+  .js .bar-fill {
+    transform: scaleX(1);
+  }
+}
+
+/* ---------- responsive ---------- */
+
+@media (max-width: 1080px) {
+  .hero-wrap {
+    grid-template-columns: minmax(0, 1.2fr) minmax(340px, 0.8fr);
+    gap: 34px;
+  }
+
+  .score-card {
+    padding: 24px 22px 19px;
+  }
+
+  .score-number {
+    font-size: clamp(3rem, 5vw, 4.2rem);
+  }
+
+  .score-model {
+    font-size: 9px;
+  }
+
+  .jump-row {
+    grid-template-columns: 28px minmax(0, 1.05fr) minmax(200px, 1.1fr) minmax(165px, auto);
+    gap: 15px;
+  }
+}
+
+@media (max-width: 900px) {
+  .main-nav {
+    display: none;
+  }
+
+  .hero-wrap {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 36px;
+  }
+
+  .hero h1 {
+    font-size: clamp(4.4rem, 15.5vw, 8rem);
+  }
+
+  .lede {
+    max-width: 38em;
+  }
+
+  .score-card {
+    max-width: 520px;
+    margin-left: auto;
+    transform: rotate(0.8deg);
+  }
+
+  .hero-facts {
+    margin-top: 52px;
+  }
+
+  .track-layout {
+    grid-template-columns: minmax(0, 1fr);
+    row-gap: 12px;
+  }
+
+  .track-info {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(160px, 0.7fr);
+    column-gap: 24px;
+    align-items: end;
+  }
+
+  .track-type {
+    grid-column: 1 / -1;
+  }
+
+  #trackName {
+    grid-column: 1;
+    align-self: start;
+    margin-bottom: 9px;
+  }
+
+  .track-blurb {
+    grid-column: 1;
+    align-self: start;
+  }
+
+  .readout {
+    grid-column: 2;
+    grid-row: 2 / span 2;
+    margin-top: 0;
+    padding-top: 0;
+    border-top: 0;
+  }
+
+  .readout-value {
+    font-size: clamp(4.4rem, 10vw, 6.6rem);
+  }
+
+  .chart-wrap {
+    min-height: 0;
+  }
+
+  .section-head--dark {
+    grid-template-columns: 50px minmax(0, 1fr);
+  }
+
+  .perfect {
+    grid-column: 2;
+    justify-self: start;
+    margin-top: 9px;
+    transform: rotate(1.5deg);
+  }
+
+  .jump-row {
+    grid-template-columns: 24px minmax(0, 1fr) auto;
+    grid-template-areas:
+      "idx name score"
+      "idx bars bars";
+    gap: 9px 14px;
+    padding: 21px 0;
+  }
+
+  .jump-index {
+    grid-area: idx;
+  }
+
+  .jump-name {
+    grid-area: name;
+  }
+
+  .jump-bars {
+    grid-area: bars;
+    padding-top: 4px;
+  }
+
+  .jump-score {
+    grid-area: score;
+    align-self: start;
+    padding-top: 1px;
+  }
+
+  .december-notes {
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+
+  .shift-grid {
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+
+  .shift-card {
+    min-height: 0;
+  }
+
+  .shift-label {
+    margin-bottom: 30px;
+  }
+
+  .sources-layout {
+    grid-template-columns: 1fr;
+    gap: 34px;
+  }
+}
+
+@media (max-width: 640px) {
+  .wrap {
+    padding-inline: 20px;
+  }
+
+  .masthead-inner {
+    height: 58px;
+    gap: 10px;
+  }
+
+  .brand-text b {
+    display: none;
+  }
+
+  .update-chip {
+    padding: 5px 8px;
+    font-size: 9.5px;
+  }
+
+  .hero {
+    padding-top: 48px;
+  }
+
+  .hero h1 {
+    margin-top: 13px;
+    font-size: clamp(3.8rem, 17.8vw, 6.8rem);
+  }
+
+  .h1-year {
+    font-size: 0.23em;
+  }
+
+  .hero-actions {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 15px;
+  }
+
+  .score-card {
+    padding: 23px 19px 18px;
+    border-radius: 18px;
+    box-shadow: 8px 9px 0 rgba(18, 24, 38, 0.11);
+  }
+
+  .score-top {
+    flex-wrap: wrap;
+    gap: 4px 12px;
+    font-size: 9.5px;
+  }
+
+  .score-main {
+    padding-top: 22px;
+  }
+
+  .score-number {
+    font-size: clamp(2.85rem, 14vw, 4rem);
+  }
+
+  .score-arrow {
+    font-size: 1.4rem;
+  }
+
+  .score-model {
+    font-size: 8px;
+  }
+
+  .score-foot {
+    gap: 9px;
+    align-items: center;
+  }
+
+  .score-foot strong {
+    font-size: 2rem;
+  }
+
+  .score-foot a {
+    font-size: 9px;
+  }
+
+  .hero-facts {
+    grid-template-columns: 1fr;
+    padding: 16px 0 28px;
+  }
+
+  .hero-facts > div {
+    display: flex;
+    align-items: baseline;
+    gap: 16px;
+    padding: 15px 0;
+  }
+
+  .hero-facts > div + div {
+    border-top: 1px solid var(--line);
+    border-left: 0;
+  }
+
+  .hero-facts dt {
+    min-width: 4.4em;
+    margin: 0;
+    font-size: 2.35rem;
+  }
+
+  .hero-facts dd {
+    font-size: 10px;
+  }
+
+  .hero-watermark {
+    bottom: 0.05em;
+    font-size: 60vw;
+  }
+
+  .section {
+    padding: 66px 0;
+  }
+
+  .section-head {
+    grid-template-columns: 30px minmax(0, 1fr);
+    column-gap: 12px;
+    margin-bottom: 28px;
+    padding-top: 17px;
+  }
+
+  .section-head--dark {
+    grid-template-columns: 30px minmax(0, 1fr);
+  }
+
+  .section h2,
+  .december h2 {
+    font-size: clamp(2.45rem, 11vw, 3.8rem);
+  }
+
+  .section-lede {
+    font-size: 14.5px;
+    line-height: 1.75;
+  }
+
+  .track-tabs {
+    padding: 7px;
+    gap: 4px;
+  }
+
+  .track-tab {
+    flex: 0 0 auto;
+    min-width: 128px;
+    padding: 9px 12px 10px;
+  }
+
+  .tab-name {
+    font-size: 12px;
+  }
+
+  .track-layout {
+    padding: 23px 18px 6px;
+  }
+
+  .track-info {
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+  }
+
+  .track-type {
+    margin-top: 0;
+  }
+
+  #trackName {
+    margin-bottom: 8px;
+    font-size: 2.5rem;
+  }
+
+  .track-blurb {
+    font-size: 13px;
+  }
+
+  .readout {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    column-gap: 14px;
+    align-items: end;
+    margin-top: 18px;
+    padding-top: 16px;
+    border-top: 1px solid var(--line);
+  }
+
+  .readout-meta {
+    grid-column: 1;
+    flex-direction: column;
+    gap: 2px;
+    align-self: start;
+    padding-top: 4px;
+  }
+
+  .readout-value {
+    grid-column: 2;
+    grid-row: 1;
+    margin: 0;
+    font-size: clamp(4.3rem, 22vw, 6.4rem);
+  }
+
+  .readout-delta {
+    grid-column: 1 / -1;
+    margin-top: 8px;
+  }
+
+  .chart-head {
+    font-size: 9px;
+    padding-top: 0;
+  }
+
+  .chart-head span:last-child {
+    display: none;
+  }
+
+  .chart-wrap {
+    margin-top: 1px;
+  }
+
+  .track-controls {
+    flex-wrap: wrap;
+    gap: 8px 12px;
+    padding: 13px 18px 15px;
+  }
+
+  .play-btn {
+    min-height: 39px;
+    padding-right: 14px;
+    font-size: 11.5px;
+  }
+
+  .play-icon {
+    width: 22px;
+    height: 22px;
+  }
+
+  .scrubber {
+    flex: 1 1 160px;
+  }
+
+  .track-note {
+    padding: 14px 18px 19px;
+    font-size: 11px;
+  }
+
+  .perfect {
+    padding: 9px 12px 10px;
+    gap: 8px;
+  }
+
+  .perfect strong {
+    font-size: 2.8rem;
+  }
+
+  .perfect small {
+    font-size: 9.5px;
+  }
+
+  .jump-legend {
+    flex-wrap: wrap;
+    gap: 3px 10px;
+    padding-bottom: 10px;
+    font-size: 9px;
+  }
+
+  .jump-row {
+    grid-template-columns: 21px minmax(0, 1fr) auto;
+    gap: 10px 10px;
+    padding: 18px 0;
+  }
+
+  .jump-name h3 {
+    font-size: 18px;
+  }
+
+  .jump-name p {
+    font-size: 11.5px;
+  }
+
+  .jump-index {
+    padding-top: 3px;
+  }
+
+  .score-line {
+    flex-wrap: wrap;
+    gap: 5px;
+  }
+
+  .score-old {
+    font-size: 1.15rem;
+  }
+
+  .score-new {
+    font-size: 2.15rem;
+  }
+
+  .score-to {
+    font-size: 11px;
+  }
+
+  .delta-line {
+    flex-direction: column;
+    gap: 0;
+    font-size: 9px;
+  }
+
+  .jump-bars {
+    gap: 5px;
+  }
+
+  .bar-row {
+    grid-template-columns: 27px minmax(0, 1fr);
+    gap: 6px;
+  }
+
+  .bar-track {
+    height: 6px;
+  }
+
+  .december-notes {
+    margin-top: 10px;
+    padding-top: 18px;
+  }
+
+  .release-list {
+    --date-col: 46px;
+    --marker-col: 14px;
+    --col-gap: 13px;
+  }
+
+  .release-date time {
+    font-size: 18px;
+  }
+
+  .release-date span {
+    margin-top: 6px;
+    font-size: 8.5px;
+  }
+
+  .release-card {
+    padding: 14px 0 29px;
+  }
+
+  .release h3 {
+    font-size: 1.7rem;
+  }
+
+  .release-card > p {
+    font-size: 13px;
+    line-height: 1.75;
+  }
+
+  .release-chips span {
+    font-size: 9.5px;
+  }
+
+  .timeline-scope {
+    margin-left: 0;
+    padding-top: 13px;
+    font-size: 10.5px;
+  }
+
+  .release-marker::after {
+    top: 18px;
+    width: 9px;
+    height: 9px;
+  }
+
+  .release-list::before {
+    top: 27px;
+  }
+
+  .shift-card {
+    padding: 22px 20px;
+  }
+
+  .shift-label {
+    margin-bottom: 26px;
+  }
+
+  .shift-card h3 {
+    font-size: 1.9rem;
+  }
+
+  .source-list a {
+    gap: 10px;
+    font-size: 12px;
+  }
+
+  .source-list a > span:first-child {
+    flex-basis: 51px;
+    font-size: 9px;
+  }
+
+  .footer-bottom {
+    margin-top: 48px;
+    font-size: 9px;
+  }
+}
+
+@media (max-width: 380px) {
+  .hero h1 {
+    font-size: 3.5rem;
+  }
+
+  .score-number {
+    font-size: 2.7rem;
+  }
+
+  .track-layout {
+    padding-inline: 14px;
+  }
+
+  .track-controls {
+    padding-inline: 14px;
+  }
+}
+
+
+/* ---------- v2: responsive refinements ---------- */
+
+@media (max-width: 900px) {
+  .nav-toggle {
+    display: inline-flex;
+  }
+
+  .mobile-nav:not([hidden]) {
+    display: block;
+  }
+
+  .latest-head {
+    gap: 20px;
+  }
+
+  .leaderboard-head {
+    flex-direction: column;
+    gap: 4px;
+    align-items: flex-start;
+    font-size: 9.5px;
+  }
+
+  .leaderboard-head p:last-child {
+    text-align: left;
+  }
+
+  .swipe-hint {
+    display: inline;
+  }
+
+  .leaderboard thead th:first-child,
+  .leaderboard tbody th {
+    position: sticky;
+    left: 0;
+    z-index: 1;
+    background: #10192b;
+  }
+
+  .leaderboard thead th:first-child {
+    box-shadow: 1px 0 0 rgba(243, 237, 223, 0.15);
+  }
+
+  .leaderboard tbody th {
+    box-shadow: 1px 0 0 rgba(243, 237, 223, 0.1);
+  }
+
+  .latest-switch {
+    margin-bottom: 15px;
+  }
+}
+
+@media (max-width: 640px) {
+  .latest-read {
+    display: block;
+    margin-top: -10px;
+    margin-bottom: 17px;
+    padding: 12px 14px 13px;
+    font-size: 11.8px;
+    line-height: 1.7;
+  }
+
+  .latest-read .note-label {
+    margin: 0 0 7px;
+  }
+
+  .latest-switch {
+    display: flex;
+    width: fit-content;
+    max-width: 100%;
+    margin-bottom: 13px;
+    padding: 3px;
+    gap: 2px;
+  }
+
+  .latest-tab {
+    padding: 9px 12px 8px;
+    font-size: 11.5px;
+    gap: 6px;
+  }
+
+  .latest-tab small {
+    font-size: 8px;
+  }
+
+  .leaderboard {
+    min-width: 780px;
+    font-size: 11px;
+  }
+
+  .leaderboard th,
+  .leaderboard td {
+    padding: 12px 8px;
+  }
+
+  .leaderboard thead th {
+    padding-top: 14px;
+    padding-bottom: 10px;
+    font-size: 9.5px;
+  }
+
+  .leaderboard tbody th {
+    padding-left: 11px;
+    min-width: 158px;
+    max-width: 186px;
+  }
+
+  .lb-name {
+    font-size: 12px;
+  }
+
+  .leaderboard tbody th small {
+    font-size: 9px;
+  }
+
+  .leaderboard tbody td.lb-ds {
+    font-size: 14px;
+  }
+
+  .leaderboard .rank-cell {
+    padding-right: 8px;
+  }
+
+  .rank-num {
+    font-size: 20px;
+  }
+
+  .leaderboard-foot {
+    font-size: 9.5px;
+  }
+
+  .scope-line {
+    margin: -7px 0 19px;
+    font-size: 11px;
+  }
+}
+
+@media (max-width: 380px) {
+  .update-chip {
+    display: none;
+  }
+
+  .nav-toggle {
+    padding-left: 10px;
+  }
+}
+
+/* ---------- v2: share strip ---------- */
+
+.sources .share-strip h2 {
+  max-width: 12em;
+  margin: 0.22em 0 0.25em;
+  font-size: clamp(2.1rem, 3.9vw, 3.7rem);
+  line-height: 1.03;
+}
+
+.share-strip {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 28px;
+  align-items: center;
+  margin-top: clamp(46px, 6vw, 78px);
+  padding: 27px 30px 28px;
+  overflow: hidden;
+  border-radius: 22px;
+  background:
+    radial-gradient(circle at 94% 4%, rgba(52, 84, 232, 0.42), transparent 38%),
+    var(--dark);
+  box-shadow: 10px 12px 0 rgba(18, 24, 38, 0.07);
+  color: var(--paper-light);
+}
+
+.share-strip .eyebrow {
+  color: rgba(243, 237, 223, 0.63);
+}
+
+.share-strip h2 {
+  color: var(--paper-light);
+}
+
+.share-copy > p:not(.eyebrow):not(.share-note) {
+  max-width: 39em;
+  margin: 0 0 19px;
+  color: rgba(243, 237, 223, 0.64);
+  font-size: 12.5px;
+  line-height: 1.75;
+}
+
+.share-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 13px;
+}
+
+.copy-btn {
+  padding: 9px 15px 9px 16px;
+  border: 0;
+  border-radius: 999px;
+  background: var(--paper-light);
+  color: var(--ink);
+  font-size: 12px;
+  font-weight: 650;
+  line-height: 1.2;
+  cursor: pointer;
+  transition: background-color 0.2s ease, color 0.2s ease, transform 0.2s ease;
+}
+
+.copy-btn:hover {
+  background: var(--orange-bright);
+  transform: translateY(-1px);
+}
+
+.copy-btn.is-copied {
+  background: #9fe6bd;
+  color: #102b1c;
+}
+
+.share-url {
+  color: rgba(243, 237, 223, 0.78);
+  font-family: var(--mono);
+  font-size: 10.5px;
+  text-decoration-color: rgba(243, 237, 223, 0.28);
+  text-underline-offset: 0.25em;
+}
+
+.share-url:hover {
+  color: var(--blue-bright);
+}
+
+.copy-feedback {
+  flex-basis: 100%;
+  min-height: 1.5em;
+  color: var(--orange-bright);
+  font-family: var(--mono);
+  font-size: 9.5px;
+  line-height: 1.5;
+}
+
+.share-note {
+  margin: 7px 0 0;
+  color: rgba(243, 237, 223, 0.36);
+  font-size: 10.5px;
+  line-height: 1.6;
+}
+
+.share-qr {
+  display: flex;
+  flex: 0 0 auto;
+  flex-direction: column;
+  align-items: center;
+  gap: 9px;
+  margin: 0;
+  padding: 11px 11px 10px;
+  border-radius: 17px;
+  background: var(--paper-light);
+  color: var(--ink);
+  transform: rotate(1.8deg);
+}
+
+.share-qr img {
+  display: block;
+  width: 126px;
+  height: 126px;
+  border-radius: 3px;
+}
+
+.share-qr figcaption {
+  color: var(--muted);
+  font-family: var(--mono);
+  font-size: 8.5px;
+  letter-spacing: 0.01em;
+  line-height: 1.2;
+  white-space: nowrap;
+}
+
+@media (max-width: 900px) {
+  .share-strip {
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 20px;
+    padding: 24px 24px 25px;
+  }
+
+  .share-qr img {
+    width: 108px;
+    height: 108px;
+  }
+}
+
+@media (max-width: 640px) {
+  .share-strip {
+    display: block;
+    padding: 22px 20px 23px;
+    border-radius: 18px;
+  }
+
+  .share-qr {
+    display: none;
+  }
+
+  .share-actions {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .share-url {
+    font-size: 9.5px;
+    overflow-wrap: anywhere;
+  }
+
+  .copy-feedback {
+    flex-basis: auto;
+    min-height: 0;
+  }
+}
+
+</style>
+  <script>document.documentElement.classList.add('js');</script>
+</head>
+<body>
+  <a class="skip-link" href="#main">跳到正文</a>
+
+  <header class="masthead">
+    <div class="wrap masthead-inner">
+      <a class="brand" href="#top" aria-label="DeepSeek 2026 年报，回到顶部">
+        <span class="brand-mark" aria-hidden="true">D</span>
+        <span class="brand-text">DeepSeek <b>2026</b></span>
+      </a>
+      <nav class="main-nav" aria-label="页面导航">
+        <a href="#december">最新成绩单</a>
+        <a href="#track">全年曲线</a>
+        <a href="#timeline">版本轨迹</a>
+        <a href="#sources">数据来源</a>
+      </nav>
+      <span class="update-chip"><i aria-hidden="true"></i>数据至 12.14</span>
+      <button class="nav-toggle" id="navToggle" type="button" aria-expanded="false" aria-controls="mobileNav" aria-label="打开目录">
+        <span>目录</span><span class="nav-toggle-icon" aria-hidden="true"><i></i><i></i></span>
+      </button>
+    </div>
+    <nav class="mobile-nav" id="mobileNav" aria-label="移动端页面导航" hidden>
+      <a href="#december"><span>01</span>最新成绩单</a>
+      <a href="#track"><span>02</span>全年曲线</a>
+      <a href="#timeline"><span>03</span>版本轨迹</a>
+      <a href="#sources"><span>04</span>数据来源</a>
+    </nav>
+    <div class="read-progress" aria-hidden="true"><span id="readProgress"></span></div>
+  </header>
+
+  <main id="main">
+    <section class="hero" id="top" aria-labelledby="hero-title">
+      <div class="wrap hero-wrap">
+        <div class="hero-copy">
+          <p class="eyebrow"><span class="eyebrow-line" aria-hidden="true"></span>2026 DEEPSEEK 年报 · 交互版</p>
+          <h1 id="hero-title">
+            <span class="h1-year">2026 年，</span>
+            <span class="h1-brand">DeepSeek</span>
+            <span class="h1-question">走了多远？</span>
+          </h1>
+          <p class="lede">本页只看 V4 主线：4 月 24 日，DeepSeek-V4 Preview 起步；12 月 14 日，V4.1-Flash-1214 接棒。中间隔了 234 天、7 次发布或更新。先看最新成绩单，再把时间往回拨。</p>
+          <div class="hero-actions">
+            <a class="scroll-link" href="#track"><span>从 4 月 24 日开始回放</span><span class="scroll-link-icon" aria-hidden="true">↓</span></a>
+            <a class="quiet-link" href="#december">先看 12.14 最新成绩单 <span aria-hidden="true">↘</span></a>
+          </div>
+        </div>
+
+        <aside class="score-card" aria-label="DeepSWE 基准：4 月 24 日为 12.8 分，10 月 17 日为 77.0 分，约 6 倍">
+          <div class="score-top">
+            <span>DeepSWE <i>/ 编程 Agent</i></span>
+            <span>04.24 → 10.17</span>
+          </div>
+          <div class="score-main">
+            <div class="score-side">
+              <span class="score-caption">年初旗舰</span>
+              <strong class="score-number">12.8</strong>
+              <span class="score-model">V4-Pro Preview</span>
+            </div>
+            <span class="score-arrow" aria-hidden="true">→</span>
+            <div class="score-side is-now">
+              <span class="score-caption">10 月读数</span>
+              <strong class="score-number">77.0</strong>
+              <span class="score-model">V4.1-Flash-1017</span>
+            </div>
+          </div>
+          <div class="score-bars" aria-hidden="true">
+            <div class="score-bar-row"><span>4 月</span><div class="score-track"><i style="--v:12.8"></i></div></div>
+            <div class="score-bar-row"><span>10 月</span><div class="score-track"><i class="is-now" style="--v:77"></i></div></div>
+          </div>
+          <div class="score-foot">
+            <div><strong>6.0×</strong><span>从 12.8 到 77.0<br>提升 64.2 分</span></div>
+            <a href="#december">1214 完整成绩单 <span aria-hidden="true">↓</span></a>
+          </div>
+          <p class="score-note">4 月取 V4-Pro Preview，10 月取 V4.1-Flash-1017。分数为官方自报。</p>
+        </aside>
+      </div>
+
+      <div class="wrap">
+        <dl class="hero-facts">
+          <div>
+            <dt>234<small>天</small></dt>
+            <dd>4.24 → 12.14</dd>
+          </div>
+          <div>
+            <dt>7<small>次</small></dt>
+            <dd>V4 主线发布 / 更新</dd>
+          </div>
+          <div>
+            <dt>5<small>条</small></dt>
+            <dd>本页可回放的基准曲线</dd>
+          </div>
+        </dl>
+      </div>
+      <span class="hero-watermark" aria-hidden="true">2026</span>
+      <span class="hero-ring" aria-hidden="true"></span>
+    </section>
+
+    <section class="december" id="december" aria-labelledby="december-title">
+      <span class="december-orb" aria-hidden="true"></span>
+      <div class="wrap">
+        <header class="section-head section-head--dark reveal">
+          <span class="section-num" aria-hidden="true">01</span>
+          <div class="section-head-copy">
+            <p class="eyebrow">12.14 最新成绩单</p>
+            <h2 id="december-title">最新一版，<br>五项全涨。</h2>
+            <p class="section-lede">V4.1-Flash-1214 的官方完整跑分：五项都高于 10 月 17 日的上一版，官方还给了四个参照模型。先看提升，再切到「看排行」看它在六个模型里排第几。</p>
+          </div>
+          <div class="perfect" aria-label="五项基准全部高于上一版">
+            <strong>5<span>/5</span></strong>
+            <small>全部高于<br>10.17</small>
+          </div>
+        </header>
+
+        <p class="latest-read reveal"><span class="note-label">先读一行</span><span class="latest-read-copy">官方表一共 6 个模型。1214 的 SWE-sweep 排 <b>第 1</b>，OSWorld V2.1 排 <b>第 2</b>；Terminal-Bench Science 0.1、THU-ResearchMath 两项排 <b>第 3</b>，Terminal-Bench 4.1 排 <b>第 4</b>。</span></p>
+
+        <div class="latest-switch reveal" role="tablist" aria-label="1214 成绩单视图">
+          <button class="latest-tab is-active" id="tabGain" type="button" role="tab" aria-selected="true" aria-controls="gainPanel" tabindex="0" data-latest-view="gain">
+            <span>看进步</span><small>vs 1017</small>
+          </button>
+          <button class="latest-tab" id="tabRivals" type="button" role="tab" aria-selected="false" aria-controls="rivalsPanel" tabindex="-1" data-latest-view="rivals">
+            <span>看排行</span><small>6 个模型</small>
+          </button>
+        </div>
+
+        <div class="jump-board reveal" id="gainPanel" role="tabpanel" aria-labelledby="tabGain">
+          <div class="jump-legend" aria-hidden="true">
+            <span>条形长度 = 得分（0–100）</span>
+            <span><i class="legend-swatch old"></i>1017　<i class="legend-swatch new"></i>1214</span>
+          </div>
+
+          <article class="jump-row">
+            <span class="jump-index" aria-hidden="true">01</span>
+            <div class="jump-name">
+              <h3>Terminal-Bench 4.1</h3>
+              <p>终端里的真实工程任务。</p>
+            </div>
+            <div class="jump-bars" aria-hidden="true">
+              <div class="bar-row"><span>1017</span><div class="bar-track"><i class="bar-fill bar-fill--old" style="--v:39.2;--d:0s"></i></div></div>
+              <div class="bar-row"><span>1214</span><div class="bar-track"><i class="bar-fill bar-fill--new" style="--v:61.1;--d:.08s"></i></div></div>
+            </div>
+            <div class="jump-score">
+              <div class="score-line"><span class="score-old">39.2</span><span class="score-to" aria-hidden="true">→</span><strong class="score-new">61.1</strong></div>
+              <div class="delta-line"><span>+21.9 分</span><span>1.56×</span></div>
+            </div>
+          </article>
+
+          <article class="jump-row">
+            <span class="jump-index" aria-hidden="true">02</span>
+            <div class="jump-name">
+              <h3>Terminal-Bench Science 0.1</h3>
+              <p>终端里的科研工作流。</p>
+            </div>
+            <div class="jump-bars" aria-hidden="true">
+              <div class="bar-row"><span>1017</span><div class="bar-track"><i class="bar-fill bar-fill--old" style="--v:11.3;--d:0s"></i></div></div>
+              <div class="bar-row"><span>1214</span><div class="bar-track"><i class="bar-fill bar-fill--new" style="--v:46.5;--d:.08s"></i></div></div>
+            </div>
+            <div class="jump-score">
+              <div class="score-line"><span class="score-old">11.3</span><span class="score-to" aria-hidden="true">→</span><strong class="score-new">46.5</strong></div>
+              <div class="delta-line"><span>+35.2 分</span><span>4.12×</span></div>
+            </div>
+          </article>
+
+          <article class="jump-row">
+            <span class="jump-index" aria-hidden="true">03</span>
+            <div class="jump-name">
+              <h3>SWE-sweep</h3>
+              <p>只给完整仓库，自己找出隐藏的 Bug。</p>
+            </div>
+            <div class="jump-bars" aria-hidden="true">
+              <div class="bar-row"><span>1017</span><div class="bar-track"><i class="bar-fill bar-fill--old" style="--v:4.9;--d:0s"></i></div></div>
+              <div class="bar-row"><span>1214</span><div class="bar-track"><i class="bar-fill bar-fill--new" style="--v:13.1;--d:.08s"></i></div></div>
+            </div>
+            <div class="jump-score">
+              <div class="score-line"><span class="score-old">4.9</span><span class="score-to" aria-hidden="true">→</span><strong class="score-new">13.1</strong></div>
+              <div class="delta-line"><span>+8.2 分</span><span>2.67×</span></div>
+            </div>
+          </article>
+
+          <article class="jump-row">
+            <span class="jump-index" aria-hidden="true">04</span>
+            <div class="jump-name">
+              <h3>OSWorld V2.1</h3>
+              <p>看屏幕、用键鼠，在真实系统里完成任务。</p>
+            </div>
+            <div class="jump-bars" aria-hidden="true">
+              <div class="bar-row"><span>1017</span><div class="bar-track"><i class="bar-fill bar-fill--old" style="--v:74.9;--d:0s"></i></div></div>
+              <div class="bar-row"><span>1214</span><div class="bar-track"><i class="bar-fill bar-fill--new" style="--v:83.3;--d:.08s"></i></div></div>
+            </div>
+            <div class="jump-score">
+              <div class="score-line"><span class="score-old">74.9</span><span class="score-to" aria-hidden="true">→</span><strong class="score-new">83.3</strong></div>
+              <div class="delta-line"><span>+8.4 分</span><span>1.11×</span></div>
+            </div>
+          </article>
+
+          <article class="jump-row">
+            <span class="jump-index" aria-hidden="true">05</span>
+            <div class="jump-name">
+              <h3>THU-ResearchMath</h3>
+              <p>清华的 65 道研究级数学题，私有测试集。</p>
+            </div>
+            <div class="jump-bars" aria-hidden="true">
+              <div class="bar-row"><span>1017</span><div class="bar-track"><i class="bar-fill bar-fill--old" style="--v:42.7;--d:0s"></i></div></div>
+              <div class="bar-row"><span>1214</span><div class="bar-track"><i class="bar-fill bar-fill--new" style="--v:65.7;--d:.08s"></i></div></div>
+            </div>
+            <div class="jump-score">
+              <div class="score-line"><span class="score-old">42.7</span><span class="score-to" aria-hidden="true">→</span><strong class="score-new">65.7</strong></div>
+              <div class="delta-line"><span>+23.0 分</span><span>1.54×</span></div>
+            </div>
+          </article>
+        </div>
+
+        <div class="leaderboard-panel reveal" id="rivalsPanel" role="tabpanel" aria-labelledby="tabRivals" hidden>
+          <div class="leaderboard-head">
+            <p>官方表里的 6 个模型</p>
+            <p>▲ = 本行最高 · 名次只在这 6 个模型里算 <span class="swipe-hint">左右滑动 →</span></p>
+          </div>
+          <div class="leaderboard-scroll" tabindex="0" role="region" aria-label="可横向滑动的基准对比表">
+            <table class="leaderboard">
+              <caption class="sr-only">DeepSeek-V4.1-Flash-1214 与 V4.1-Flash-1017、MiniMax M4、Kimi K3.1 Pro、GPT 6.2 Sol、Claude Opus 5.5 的基准对比。</caption>
+              <thead>
+                <tr>
+                  <th scope="col" class="lb-bench-head">基准</th>
+                  <th scope="col" class="lb-ds"><span>V4.1-Flash-1214</span><small>DeepSeek 最新</small></th>
+                  <th scope="col"><span>V4.1-Flash-1017</span><small>DeepSeek 上一版</small></th>
+                  <th scope="col">MiniMax M4</th>
+                  <th scope="col">Kimi K3.1 Pro</th>
+                  <th scope="col">GPT 6.2 Sol</th>
+                  <th scope="col">Claude Opus 5.5</th>
+                  <th scope="col" class="lb-rank-head">名次</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <th scope="row"><span class="lb-name">Terminal-Bench 4.1</span><small>终端工程任务</small></th>
+                  <td class="lb-ds">61.1</td>
+                  <td>39.2</td>
+                  <td>56.6</td>
+                  <td class="is-top">68.2</td>
+                  <td>61.5</td>
+                  <td>66.4</td>
+                  <td class="rank-cell"><span class="rank-num">4</span><small>/6</small></td>
+                </tr>
+                <tr>
+                  <th scope="row"><span class="lb-name">Terminal-Bench Science 0.1</span><small>终端科研工作流</small></th>
+                  <td class="lb-ds">46.5</td>
+                  <td>11.3</td>
+                  <td>42.9</td>
+                  <td>38.1</td>
+                  <td class="is-top">67.1</td>
+                  <td>63.3</td>
+                  <td class="rank-cell"><span class="rank-num">3</span><small>/6</small></td>
+                </tr>
+                <tr>
+                  <th scope="row"><span class="lb-name">SWE-sweep</span><small>自己找隐藏 Bug</small></th>
+                  <td class="lb-ds is-top">13.1</td>
+                  <td>4.9</td>
+                  <td>3.9</td>
+                  <td>2.9</td>
+                  <td>11.6</td>
+                  <td>10.1</td>
+                  <td class="rank-cell rank-cell--one"><span class="rank-num">1</span><small>/6</small></td>
+                </tr>
+                <tr>
+                  <th scope="row"><span class="lb-name">OSWorld V2.1</span><small>真实电脑操作</small></th>
+                  <td class="lb-ds">83.3</td>
+                  <td>74.9</td>
+                  <td>80.0</td>
+                  <td>79.6</td>
+                  <td>75.5</td>
+                  <td class="is-top">87.2</td>
+                  <td class="rank-cell"><span class="rank-num">2</span><small>/6</small></td>
+                </tr>
+                <tr>
+                  <th scope="row"><span class="lb-name">THU-ResearchMath</span><small>研究级数学 65 题</small></th>
+                  <td class="lb-ds">65.7</td>
+                  <td>42.7</td>
+                  <td>44.3</td>
+                  <td>53.9</td>
+                  <td class="is-top">86.2</td>
+                  <td>81.3</td>
+                  <td class="rank-cell"><span class="rank-num">3</span><small>/6</small></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <p class="leaderboard-foot">来源：<a href="https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash-1214" target="_blank" rel="noopener">DeepSeek-V4.1-Flash-1214 官方模型卡</a>（12.14）。名次含上一版 1017。</p>
+        </div>
+
+        <div class="december-notes reveal">
+          <p><span class="note-label">测试条件</span>Coding Agent 项目使用 Claude Code 框架测试；THU-ResearchMath 为清华大学的 65 道研究级数学题私有测试集。</p>
+          <p><span class="note-label">效率</span>官方说明：新模型的总输出长度和前代相近，用并行工具调用缩短了等待工具返回的时间，端到端任务耗时明显减少。</p>
+          <p><span class="note-label">口径冲突</span>Terminal-Bench 4.1 的 1017 旧值，官方公众号对比图写作 38.9，官方 Hugging Face 模型卡写作 39.2。本页取 39.2；两者相差 0.3 分。</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section track-section" id="track" aria-labelledby="track-title">
+      <div class="wrap">
+        <header class="section-head reveal">
+          <span class="section-num" aria-hidden="true">02</span>
+          <div class="section-head-copy">
+            <p class="eyebrow">全年曲线</p>
+            <h2 id="track-title">把时间往回拨。</h2>
+            <p class="section-lede">横轴是各次发布，纵轴是得分。这 5 条线取自 4–10 月的各期官方表；1214 没有重测这些旧基准，它的成绩单在上一节。选一条能力线，按下「回放这一年」，也可以拖动时间探针。</p>
+          </div>
+        </header>
+
+        <p class="scope-line reveal"><span class="note-label">口径</span>这 5 条长线最新到 10 月 17 日。12 月 14 日的 1214 公布的是另一组 5 项新基准，见上一节。</p>
+
+        <div class="track-app reveal" id="trackApp">
+          <div class="track-tabs" id="trackTabs" role="group" aria-label="选择能力基准"></div>
+          <div class="track-layout">
+            <div class="track-info">
+              <p class="track-type" id="trackType"></p>
+              <h3 id="trackName"></h3>
+              <p class="track-blurb" id="trackBlurb"></p>
+              <div class="readout">
+                <div class="readout-meta">
+                  <span id="pointDate">10.17</span>
+                  <span id="pointModel">V4.1-Flash-1017</span>
+                </div>
+                <div class="readout-value"><span id="pointValue">77.0</span><small>%</small></div>
+                <p class="readout-delta" id="pointDelta">较 4 月 +64.2 分 · 6.0×</p>
+              </div>
+            </div>
+
+            <div class="chart-col">
+              <div class="chart-head">
+                <span>得分率（%）</span>
+                <span>点击圆点，跳到那一站</span>
+              </div>
+              <div class="chart-wrap" id="chartWrap" role="img" aria-label="DeepSWE 在 2026 年的得分变化曲线"></div>
+            </div>
+          </div>
+
+          <div class="track-controls">
+            <button class="play-btn" id="playBtn" type="button" aria-label="回放这一年" aria-pressed="false">
+              <span class="play-icon" id="playIcon" aria-hidden="true">▶</span><span id="playLabel">回放这一年</span>
+            </button>
+            <div class="scrubber">
+              <label class="sr-only" for="timeRange">时间探针，选择发布节点</label>
+              <input id="timeRange" type="range" min="0" max="4" step="1" value="4" aria-valuetext="10 月 17 日，V4.1-Flash-1017，77.0 分">
+              <div class="scrub-ends" aria-hidden="true"><span id="rangeStart">04.24</span><span id="rangeEnd">10.17</span></div>
+            </div>
+          </div>
+          <p class="track-note"><span class="note-label">口径</span><span id="trackNoteText"></span></p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section timeline-section" id="timeline" aria-labelledby="timeline-title">
+      <div class="wrap">
+        <header class="section-head reveal">
+          <span class="section-num" aria-hidden="true">03</span>
+          <div class="section-head-copy">
+            <p class="eyebrow">版本轨迹</p>
+            <h2 id="timeline-title">七个节点，<br>从 Preview 到 1214。</h2>
+            <p class="section-lede">V4 主线上的第一个节点，是 4 月 24 日的 V4 Preview；12 月 14 日，当前版本 V4.1-Flash-1214 接棒。顺着时间排开，能看到能力之外，模型怎样一步步换架构、加模态、补 Agent 能力。</p>
+          </div>
+        </header>
+
+        <ol class="release-list">
+          <li class="release reveal" style="--tone:#b53d13">
+            <div class="release-date"><time datetime="2026-04-24">04.24</time><span>01 / 07</span></div>
+            <div class="release-marker" aria-hidden="true"></div>
+            <article class="release-card">
+              <div class="release-top"><span class="release-tag">V4 主线起点 · Preview</span></div>
+              <h3><a href="https://api-docs.deepseek.com/news/news260424/" target="_blank" rel="noopener">DeepSeek-V4 Preview <span class="ext" aria-hidden="true">↗</span></a></h3>
+              <p>Pro 和 Flash 两档同日上线并开源：1.6T / 49B 激活，284B / 13B 激活，1M 上下文成为标配。</p>
+              <div class="release-chips"><span>Pro 1.6T / 49B</span><span>Flash 284B / 13B</span><span>1M context</span><span>开源</span></div>
+            </article>
+          </li>
+
+          <li class="release reveal" style="--tone:#3454e8">
+            <div class="release-date"><time datetime="2026-07-31">07.31</time><span>02 / 07</span></div>
+            <div class="release-marker" aria-hidden="true"></div>
+            <article class="release-card">
+              <div class="release-top"><span class="release-tag">Flash 更新</span></div>
+              <h3><a href="https://api-docs.deepseek.com/updates/#date-2026-07-31" target="_blank" rel="noopener">DeepSeek-V4-Flash-0731 <span class="ext" aria-hidden="true">↗</span></a></h3>
+              <p>同架构、同尺寸，只重新做后训练。Terminal-Bench 2.1 82.7，DeepSWE 54.4，已经高过 4 月的 V4-Pro Preview。</p>
+              <div class="release-chips"><span>TB 2.1 82.7</span><span>DeepSWE 54.4</span><span>同尺寸重训</span></div>
+            </article>
+          </li>
+
+          <li class="release reveal" style="--tone:#7543c7">
+            <div class="release-date"><time datetime="2026-08-13">08.13</time><span>03 / 07</span></div>
+            <div class="release-marker" aria-hidden="true"></div>
+            <article class="release-card">
+              <div class="release-top"><span class="release-tag">Pro 正式版</span></div>
+              <h3><a href="https://api-docs.deepseek.com/news/news260813/" target="_blank" rel="noopener">DeepSeek-V4-Pro-0813 <span class="ext" aria-hidden="true">↗</span></a></h3>
+              <p>Agent 能力大幅补强，思考档位分成 low / high / max，并原生支持 Responses API。TB 2.1 87.9，DeepSWE 62.7。</p>
+              <div class="release-chips"><span>TB 2.1 87.9</span><span>DeepSWE 62.7</span><span>low / high / max</span></div>
+            </article>
+          </li>
+
+          <li class="release reveal" style="--tone:#0f6e58">
+            <div class="release-date"><time datetime="2026-08-21">08.21</time><span>04 / 07</span></div>
+            <div class="release-marker" aria-hidden="true"></div>
+            <article class="release-card">
+              <div class="release-top"><span class="release-tag">视觉实验版</span></div>
+              <h3><a href="https://api-docs.deepseek.com/news/news260821/" target="_blank" rel="noopener">DeepSeek-V4-Flash-Vision-Exp <span class="ext" aria-hidden="true">↗</span></a></h3>
+              <p>多模态视觉理解实验模型。纯文本能力与 V4-Flash 持平，多模态 Agent 基准明显抬升。</p>
+              <div class="release-chips"><span>Chartography 64.3</span><span>ZeroBench 35.0</span><span>视觉实验</span></div>
+            </article>
+          </li>
+
+          <li class="release reveal" style="--tone:#ad3514">
+            <div class="release-date"><time datetime="2026-09-10">09.10</time><span>05 / 07</span></div>
+            <div class="release-marker" aria-hidden="true"></div>
+            <article class="release-card">
+              <div class="release-top"><span class="release-tag">新架构</span></div>
+              <h3><a href="https://api-docs.deepseek.com/news/news260910/" target="_blank" rel="noopener">DeepSeek-V4.1-Flash <span class="ext" aria-hidden="true">↗</span></a></h3>
+              <p>换上新的 Causal Encoder–Decoder 架构：主干参数 552B，HF 完整权重 763B；输入激活 8B，输出激活 16B；原生视觉，1M 上下文。TB 2.1 90.6，DeepSWE 74.2。</p>
+              <div class="release-chips"><span>763B 完整权重</span><span>8B / 16B active</span><span>原生视觉</span></div>
+            </article>
+          </li>
+
+          <li class="release reveal" style="--tone:#3454e8">
+            <div class="release-date"><time datetime="2026-10-17">10.17</time><span>06 / 07</span></div>
+            <div class="release-marker" aria-hidden="true"></div>
+            <article class="release-card">
+              <div class="release-top"><span class="release-tag">继续加码 Agent</span></div>
+              <h3><a href="https://api-docs.deepseek.com/updates/#date-2026-10-17" target="_blank" rel="noopener">DeepSeek-V4.1-Flash-1017 <span class="ext" aria-hidden="true">↗</span></a></h3>
+              <p>同一条 V4.1-Flash 路线再更新。HLE 42.6，Terminal-Bench 4.0 42.3，DeepSWE v1.1 77.0，Automation-Bench 60.5。</p>
+              <div class="release-chips"><span>HLE 42.6</span><span>TB 4.0 42.3</span><span>DeepSWE 77.0</span></div>
+            </article>
+          </li>
+
+          <li class="release reveal" style="--tone:#b53d13">
+            <div class="release-date"><time datetime="2026-12-14">12.14</time><span>07 / 07</span></div>
+            <div class="release-marker" aria-hidden="true"></div>
+            <article class="release-card">
+              <div class="release-top"><span class="release-tag">最新 · Computer Use</span></div>
+              <h3><a href="https://api-docs.deepseek.com/updates/#date-2026-12-14" target="_blank" rel="noopener">DeepSeek-V4.1-Flash-1214 <span class="ext" aria-hidden="true">↗</span></a></h3>
+              <p>长程任务与电脑操作加强，并行工具调用减少等待；由 NVIDIA 与昇腾 950DT GPU 联合训练。Terminal-Bench 4.1 61.1，OSWorld V2.1 83.3，THU-ResearchMath 65.7。</p>
+              <div class="release-chips"><span>TB 4.1 61.1</span><span>OSWorld 83.3</span><span>Computer Use</span></div>
+            </article>
+          </li>
+        </ol>
+        <p class="timeline-scope"><span class="note-label">范围</span>这里只排 V4 主线。2026 年 1 月 27 日还有一支 DeepSeek-OCR-2（OCR 专用），不在这条主线里。</p>
+      </div>
+    </section>
+
+    <section class="section shifts-section" aria-labelledby="shifts-title">
+      <div class="wrap">
+        <header class="section-head reveal">
+          <span class="section-num" aria-hidden="true">04</span>
+          <div class="section-head-copy">
+            <p class="eyebrow">分数之外</p>
+            <h2 id="shifts-title">还有三条变化，<br>没有写在分数里。</h2>
+            <p class="section-lede">同样一年，参数规模、输入模态和缓存成本，也换了样子。</p>
+          </div>
+        </header>
+
+        <div class="shift-grid">
+          <article class="shift-card reveal">
+            <p class="shift-label">规模 <span>SIZE</span></p>
+            <p class="shift-big">1.6T <span aria-hidden="true">→</span> 763B</p>
+            <h3>更小的那杯，<br>接下旗舰的班。</h3>
+            <p>4 月的 V4-Pro 是 1.6T；9 月的 V4.1-Flash 按 HF 的完整权重是 763B。官方发布稿把 552B 称作主干参数，论文另列 196B Engram。官方称它的整体基准表现超过了当时的旗舰 V4-Pro 0813。</p>
+            <p class="shift-foot">这里用 HF 完整权重口径；两代架构不同，不能只看大小。</p>
+          </article>
+
+          <article class="shift-card shift-card--blue reveal">
+            <p class="shift-label">模态 <span>MODALITY</span></p>
+            <p class="shift-chain"><span>文本</span><i aria-hidden="true">→</i><span>视觉</span><i aria-hidden="true">→</i><span>电脑</span></p>
+            <h3>从读字，<br>到看屏，再到动手。</h3>
+            <p>8 月 Vision-Exp 先试水，9 月 V4.1-Flash 把原生视觉做进模型，12 月 1214 加强 Computer Use：看屏幕、操作电脑，完成长程任务。</p>
+            <p class="shift-foot">从“页面里的输入框”，走到“屏幕上的鼠标和键盘”。</p>
+          </article>
+
+          <article class="shift-card shift-card--ink reveal">
+            <p class="shift-label">成本 <span>EFFICIENCY</span></p>
+            <p class="shift-efficiency"><span><strong>1/4</strong> HBM</span><span><strong>1/8</strong> SSD</span></p>
+            <h3>同样的智能，<br>缓存轻了。</h3>
+            <p>V4.1-Flash 的 KV cache 相对前代只需 1/4 的 HBM 和 1/8 的 SSD 存储；同期，它的 API 价格也下调了。</p>
+            <p class="shift-foot">缓存效率直接影响 Agent 跑长任务时的成本。</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <footer class="sources" id="sources" aria-labelledby="sources-title">
+      <div class="wrap">
+        <div class="sources-layout">
+          <div class="sources-intro reveal">
+            <p class="eyebrow">数据来源</p>
+            <h2 id="sources-title">口径与出处</h2>
+            <p>本页分数均来自 DeepSeek 官方发布，为厂商自报。不同基准的版本、工具、思考档位和测试框架并不完全一致；它们适合看一年的方向，不适合当作绝对排名。</p>
+            <p>参数口径：HF 模型页的 safetensors 统计为 763B（763,205,315,794）；官方发布稿的 552B 是主干参数，技术报告另列 196B Engram。</p>
+            <p>本页只计 V4 主线：4 月 24 日 V4 Preview → 12 月 14 日 V4.1-Flash-1214。2026 年 1 月 27 日还有一支 DeepSeek-OCR-2（OCR 专用），不在本页范围里；1–3 月没有其他对话 / API 模型发布。</p>
+          </div>
+
+          <ol class="source-list reveal">
+            <li><a href="https://github.com/deepseek-ai/DeepSeek-OCR-2" target="_blank" rel="noopener"><span>01.27</span>DeepSeek-OCR-2（支线，不在本页比较范围） <span aria-hidden="true">↗</span></a></li>
+            <li><a href="https://api-docs.deepseek.com/news/news260424/" target="_blank" rel="noopener"><span>04.24</span>DeepSeek-V4 Preview Release <span aria-hidden="true">↗</span></a></li>
+            <li><a href="https://api-docs.deepseek.com/updates/" target="_blank" rel="noopener"><span>07.31 起</span>DeepSeek API Change Log <span aria-hidden="true">↗</span></a></li>
+            <li><a href="https://api-docs.deepseek.com/news/news260813/" target="_blank" rel="noopener"><span>08.13</span>DeepSeek-V4-Pro GA Release <span aria-hidden="true">↗</span></a></li>
+            <li><a href="https://api-docs.deepseek.com/news/news260821/" target="_blank" rel="noopener"><span>08.21</span>DeepSeek-V4-Flash-Vision-Exp Release <span aria-hidden="true">↗</span></a></li>
+            <li><a href="https://api-docs.deepseek.com/news/news260910/" target="_blank" rel="noopener"><span>09.10</span>DeepSeek-V4.1-Flash Release（与 08.13 表合并得到 Preview 对照值） <span aria-hidden="true">↗</span></a></li>
+            <li><a href="https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash" target="_blank" rel="noopener"><span>09.10</span>DeepSeek-V4.1-Flash HF 模型卡（552B 主干；完整权重 763B） <span aria-hidden="true">↗</span></a></li>
+            <li><a href="https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash-1214" target="_blank" rel="noopener"><span>12.14</span>DeepSeek-V4.1-Flash-1214 模型卡（含 1017 对照；TB 4.1 旧值作 39.2） <span aria-hidden="true">↗</span></a></li>
+            <li><a href="https://mp.weixin.qq.com/s?__biz=Mzk0OTYwNzc3NQ==&amp;mid=2247486010&amp;idx=1&amp;sn=3ee99b7f429f8da832433dd49cc7b9aa" target="_blank" rel="noopener"><span>12.14</span>DeepSeek 官方公众号：V4.1 Flash 进阶更新（TB 4.1 旧值可查看其 38.9 的图） <span aria-hidden="true">↗</span></a></li>
+          </ol>
+        </div>
+
+        <div class="share-strip reveal" id="share">
+          <div class="share-copy">
+            <p class="eyebrow">分享这份成绩单</p>
+            <h2>发给朋友，<br>一起看这一年。</h2>
+            <p>手机、平板、电脑，点开就能看。不需要下载，也不需要登录。</p>
+            <div class="share-actions">
+              <button class="copy-btn" id="copyLink" type="button">复制链接</button>
+              <a class="share-url" href="https://heshuren371.github.io/deepseek-2026/" target="_blank" rel="noopener">heshuren371.github.io/deepseek-2026/ <span aria-hidden="true">↗</span></a>
+              <span class="copy-feedback" id="copyFeedback" role="status" aria-live="polite"></span>
+            </div>
+            <p class="share-note">在微信里，请用右上角「…」发送给朋友；或长按网址复制。</p>
+          </div>
+          <figure class="share-qr">
+            <img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAzNyAzNyIgd2lkdGg9IjI5NiIgaGVpZ2h0PSIyOTYiIHJvbGU9ImltZyIgYXJpYS1sYWJlbD0i5omr56CB5omT5byAIERlZXBTZWVrIDIwMjYg5bm05bqm5oiQ57up5Y2VIj4KICA8cmVjdCB3aWR0aD0iMzciIGhlaWdodD0iMzciIGZpbGw9IiNmZmZmZmYiLz4KICA8cGF0aCBkPSJNMiwyaDF2MWgtMXpNMywyaDF2MWgtMXpNNCwyaDF2MWgtMXpNNSwyaDF2MWgtMXpNNiwyaDF2MWgtMXpNNywyaDF2MWgtMXpNOCwyaDF2MWgtMXpNMTAsMmgxdjFoLTF6TTEyLDJoMXYxaC0xek0xMywyaDF2MWgtMXpNMTUsMmgxdjFoLTF6TTE5LDJoMXYxaC0xek0yMCwyaDF2MWgtMXpNMjEsMmgxdjFoLTF6TTIyLDJoMXYxaC0xek0yNCwyaDF2MWgtMXpNMjUsMmgxdjFoLTF6TTI4LDJoMXYxaC0xek0yOSwyaDF2MWgtMXpNMzAsMmgxdjFoLTF6TTMxLDJoMXYxaC0xek0zMiwyaDF2MWgtMXpNMzMsMmgxdjFoLTF6TTM0LDJoMXYxaC0xek0yLDNoMXYxaC0xek04LDNoMXYxaC0xek0xMCwzaDF2MWgtMXpNMTIsM2gxdjFoLTF6TTEzLDNoMXYxaC0xek0xNSwzaDF2MWgtMXpNMTgsM2gxdjFoLTF6TTIwLDNoMXYxaC0xek0yMywzaDF2MWgtMXpNMjQsM2gxdjFoLTF6TTI1LDNoMXYxaC0xek0yNiwzaDF2MWgtMXpNMjgsM2gxdjFoLTF6TTM0LDNoMXYxaC0xek0yLDRoMXYxaC0xek00LDRoMXYxaC0xek01LDRoMXYxaC0xek02LDRoMXYxaC0xek04LDRoMXYxaC0xek0xMSw0aDF2MWgtMXpNMTIsNGgxdjFoLTF6TTE3LDRoMXYxaC0xek0xOSw0aDF2MWgtMXpNMjIsNGgxdjFoLTF6TTIzLDRoMXYxaC0xek0yNCw0aDF2MWgtMXpNMjYsNGgxdjFoLTF6TTI4LDRoMXYxaC0xek0zMCw0aDF2MWgtMXpNMzEsNGgxdjFoLTF6TTMyLDRoMXYxaC0xek0zNCw0aDF2MWgtMXpNMiw1aDF2MWgtMXpNNCw1aDF2MWgtMXpNNSw1aDF2MWgtMXpNNiw1aDF2MWgtMXpNOCw1aDF2MWgtMXpNMTAsNWgxdjFoLTF6TTExLDVoMXYxaC0xek0xMyw1aDF2MWgtMXpNMTYsNWgxdjFoLTF6TTE4LDVoMXYxaC0xek0yMiw1aDF2MWgtMXpNMjMsNWgxdjFoLTF6TTI0LDVoMXYxaC0xek0yNiw1aDF2MWgtMXpNMjgsNWgxdjFoLTF6TTMwLDVoMXYxaC0xek0zMSw1aDF2MWgtMXpNMzIsNWgxdjFoLTF6TTM0LDVoMXYxaC0xek0yLDZoMXYxaC0xek00LDZoMXYxaC0xek01LDZoMXYxaC0xek02LDZoMXYxaC0xek04LDZoMXYxaC0xek0xMSw2aDF2MWgtMXpNMTIsNmgxdjFoLTF6TTE1LDZoMXYxaC0xek0xNiw2aDF2MWgtMXpNMjIsNmgxdjFoLTF6TTI1LDZoMXYxaC0xek0yOCw2aDF2MWgtMXpNMzAsNmgxdjFoLTF6TTMxLDZoMXYxaC0xek0zMiw2aDF2MWgtMXpNMzQsNmgxdjFoLTF6TTIsN2gxdjFoLTF6TTgsN2gxdjFoLTF6TTE0LDdoMXYxaC0xek0xNiw3aDF2MWgtMXpNMjEsN2gxdjFoLTF6TTIyLDdoMXYxaC0xek0yMyw3aDF2MWgtMXpNMjQsN2gxdjFoLTF6TTI2LDdoMXYxaC0xek0yOCw3aDF2MWgtMXpNMzQsN2gxdjFoLTF6TTIsOGgxdjFoLTF6TTMsOGgxdjFoLTF6TTQsOGgxdjFoLTF6TTUsOGgxdjFoLTF6TTYsOGgxdjFoLTF6TTcsOGgxdjFoLTF6TTgsOGgxdjFoLTF6TTEwLDhoMXYxaC0xek0xMiw4aDF2MWgtMXpNMTQsOGgxdjFoLTF6TTE2LDhoMXYxaC0xek0xOCw4aDF2MWgtMXpNMjAsOGgxdjFoLTF6TTIyLDhoMXYxaC0xek0yNCw4aDF2MWgtMXpNMjYsOGgxdjFoLTF6TTI4LDhoMXYxaC0xek0yOSw4aDF2MWgtMXpNMzAsOGgxdjFoLTF6TTMxLDhoMXYxaC0xek0zMiw4aDF2MWgtMXpNMzMsOGgxdjFoLTF6TTM0LDhoMXYxaC0xek0xMCw5aDF2MWgtMXpNMTEsOWgxdjFoLTF6TTEzLDloMXYxaC0xek0xNCw5aDF2MWgtMXpNMTksOWgxdjFoLTF6TTIwLDloMXYxaC0xek0yMiw5aDF2MWgtMXpNMjYsOWgxdjFoLTF6TTIsMTBoMXYxaC0xek00LDEwaDF2MWgtMXpNNSwxMGgxdjFoLTF6TTcsMTBoMXYxaC0xek04LDEwaDF2MWgtMXpNOSwxMGgxdjFoLTF6TTExLDEwaDF2MWgtMXpNMTQsMTBoMXYxaC0xek0xNiwxMGgxdjFoLTF6TTE4LDEwaDF2MWgtMXpNMTksMTBoMXYxaC0xek0yMCwxMGgxdjFoLTF6TTIxLDEwaDF2MWgtMXpNMjMsMTBoMXYxaC0xek0yNSwxMGgxdjFoLTF6TTI2LDEwaDF2MWgtMXpNMjgsMTBoMXYxaC0xek0zMSwxMGgxdjFoLTF6TTMzLDEwaDF2MWgtMXpNMzQsMTBoMXYxaC0xek0zLDExaDF2MWgtMXpNOSwxMWgxdjFoLTF6TTEwLDExaDF2MWgtMXpNMTMsMTFoMXYxaC0xek0xOCwxMWgxdjFoLTF6TTIxLDExaDF2MWgtMXpNMjIsMTFoMXYxaC0xek0yMywxMWgxdjFoLTF6TTI1LDExaDF2MWgtMXpNMjgsMTFoMXYxaC0xek0yOSwxMWgxdjFoLTF6TTMxLDExaDF2MWgtMXpNMzIsMTFoMXYxaC0xek0zMywxMWgxdjFoLTF6TTM0LDExaDF2MWgtMXpNNSwxMmgxdjFoLTF6TTYsMTJoMXYxaC0xek03LDEyaDF2MWgtMXpNOCwxMmgxdjFoLTF6TTksMTJoMXYxaC0xek0xMSwxMmgxdjFoLTF6TTEzLDEyaDF2MWgtMXpNMTQsMTJoMXYxaC0xek0xNiwxMmgxdjFoLTF6TTE4LDEyaDF2MWgtMXpNMTksMTJoMXYxaC0xek0yMiwxMmgxdjFoLTF6TTI1LDEyaDF2MWgtMXpNMjcsMTJoMXYxaC0xek0yOSwxMmgxdjFoLTF6TTMwLDEyaDF2MWgtMXpNMzEsMTJoMXYxaC0xek0zMywxMmgxdjFoLTF6TTM0LDEyaDF2MWgtMXpNMiwxM2gxdjFoLTF6TTMsMTNoMXYxaC0xek01LDEzaDF2MWgtMXpNNiwxM2gxdjFoLTF6TTExLDEzaDF2MWgtMXpNMTIsMTNoMXYxaC0xek0xNSwxM2gxdjFoLTF6TTE2LDEzaDF2MWgtMXpNMTgsMTNoMXYxaC0xek0yMCwxM2gxdjFoLTF6TTIyLDEzaDF2MWgtMXpNMjksMTNoMXYxaC0xek0zMSwxM2gxdjFoLTF6TTIsMTRoMXYxaC0xek04LDE0aDF2MWgtMXpNOSwxNGgxdjFoLTF6TTEwLDE0aDF2MWgtMXpNMTEsMTRoMXYxaC0xek0xMiwxNGgxdjFoLTF6TTE0LDE0aDF2MWgtMXpNMjAsMTRoMXYxaC0xek0yMSwxNGgxdjFoLTF6TTIzLDE0aDF2MWgtMXpNMjUsMTRoMXYxaC0xek0yNiwxNGgxdjFoLTF6TTI5LDE0aDF2MWgtMXpNMzAsMTRoMXYxaC0xek0zMSwxNGgxdjFoLTF6TTMzLDE0aDF2MWgtMXpNMiwxNWgxdjFoLTF6TTUsMTVoMXYxaC0xek03LDE1aDF2MWgtMXpNMTIsMTVoMXYxaC0xek0xNCwxNWgxdjFoLTF6TTE4LDE1aDF2MWgtMXpNMTksMTVoMXYxaC0xek0yMCwxNWgxdjFoLTF6TTI0LDE1aDF2MWgtMXpNMjcsMTVoMXYxaC0xek0zMSwxNWgxdjFoLTF6TTMzLDE1aDF2MWgtMXpNMiwxNmgxdjFoLTF6TTMsMTZoMXYxaC0xek01LDE2aDF2MWgtMXpNNiwxNmgxdjFoLTF6TTcsMTZoMXYxaC0xek04LDE2aDF2MWgtMXpNMTEsMTZoMXYxaC0xek0xMiwxNmgxdjFoLTF6TTEzLDE2aDF2MWgtMXpNMTcsMTZoMXYxaC0xek0xOCwxNmgxdjFoLTF6TTIwLDE2aDF2MWgtMXpNMjgsMTZoMXYxaC0xek0yOSwxNmgxdjFoLTF6TTIsMTdoMXYxaC0xek00LDE3aDF2MWgtMXpNNywxN2gxdjFoLTF6TTksMTdoMXYxaC0xek0xMSwxN2gxdjFoLTF6TTEyLDE3aDF2MWgtMXpNMTUsMTdoMXYxaC0xek0xOCwxN2gxdjFoLTF6TTIwLDE3aDF2MWgtMXpNMjEsMTdoMXYxaC0xek0yMiwxN2gxdjFoLTF6TTIzLDE3aDF2MWgtMXpNMjQsMTdoMXYxaC0xek0yNSwxN2gxdjFoLTF6TTI3LDE3aDF2MWgtMXpNMjgsMTdoMXYxaC0xek0yOSwxN2gxdjFoLTF6TTMwLDE3aDF2MWgtMXpNMzEsMTdoMXYxaC0xek0zMiwxN2gxdjFoLTF6TTIsMThoMXYxaC0xek0zLDE4aDF2MWgtMXpNNCwxOGgxdjFoLTF6TTgsMThoMXYxaC0xek0xMCwxOGgxdjFoLTF6TTExLDE4aDF2MWgtMXpNMTMsMThoMXYxaC0xek0xNCwxOGgxdjFoLTF6TTE1LDE4aDF2MWgtMXpNMTcsMThoMXYxaC0xek0yMCwxOGgxdjFoLTF6TTIxLDE4aDF2MWgtMXpNMjIsMThoMXYxaC0xek0yMywxOGgxdjFoLTF6TTI0LDE4aDF2MWgtMXpNMjUsMThoMXYxaC0xek0yNywxOGgxdjFoLTF6TTI4LDE4aDF2MWgtMXpNMzAsMThoMXYxaC0xek0zMiwxOGgxdjFoLTF6TTQsMTloMXYxaC0xek05LDE5aDF2MWgtMXpNMTEsMTloMXYxaC0xek0xMywxOWgxdjFoLTF6TTE1LDE5aDF2MWgtMXpNMTcsMTloMXYxaC0xek0xOSwxOWgxdjFoLTF6TTIzLDE5aDF2MWgtMXpNMjQsMTloMXYxaC0xek0yNSwxOWgxdjFoLTF6TTI2LDE5aDF2MWgtMXpNMjcsMTloMXYxaC0xek0yOCwxOWgxdjFoLTF6TTMwLDE5aDF2MWgtMXpNMzEsMTloMXYxaC0xek0zMywxOWgxdjFoLTF6TTM0LDE5aDF2MWgtMXpNMiwyMGgxdjFoLTF6TTgsMjBoMXYxaC0xek0xNSwyMGgxdjFoLTF6TTE3LDIwaDF2MWgtMXpNMTksMjBoMXYxaC0xek0yMiwyMGgxdjFoLTF6TTI0LDIwaDF2MWgtMXpNMjksMjBoMXYxaC0xek0zMCwyMGgxdjFoLTF6TTMyLDIwaDF2MWgtMXpNMzMsMjBoMXYxaC0xek00LDIxaDF2MWgtMXpNNSwyMWgxdjFoLTF6TTYsMjFoMXYxaC0xek03LDIxaDF2MWgtMXpNOSwyMWgxdjFoLTF6TTEyLDIxaDF2MWgtMXpNMTMsMjFoMXYxaC0xek0xNSwyMWgxdjFoLTF6TTE3LDIxaDF2MWgtMXpNMTgsMjFoMXYxaC0xek0yMiwyMWgxdjFoLTF6TTIzLDIxaDF2MWgtMXpNMzAsMjFoMXYxaC0xek0zMywyMWgxdjFoLTF6TTM0LDIxaDF2MWgtMXpNNiwyMmgxdjFoLTF6TTgsMjJoMXYxaC0xek05LDIyaDF2MWgtMXpNMTAsMjJoMXYxaC0xek0xMiwyMmgxdjFoLTF6TTEzLDIyaDF2MWgtMXpNMTUsMjJoMXYxaC0xek0xNywyMmgxdjFoLTF6TTIwLDIyaDF2MWgtMXpNMjEsMjJoMXYxaC0xek0yMiwyMmgxdjFoLTF6TTI2LDIyaDF2MWgtMXpNMjcsMjJoMXYxaC0xek0zMSwyMmgxdjFoLTF6TTMyLDIyaDF2MWgtMXpNMiwyM2gxdjFoLTF6TTUsMjNoMXYxaC0xek02LDIzaDF2MWgtMXpNNywyM2gxdjFoLTF6TTksMjNoMXYxaC0xek0xMCwyM2gxdjFoLTF6TTE1LDIzaDF2MWgtMXpNMTYsMjNoMXYxaC0xek0xNywyM2gxdjFoLTF6TTE5LDIzaDF2MWgtMXpNMjAsMjNoMXYxaC0xek0yNSwyM2gxdjFoLTF6TTI2LDIzaDF2MWgtMXpNMjcsMjNoMXYxaC0xek0yOCwyM2gxdjFoLTF6TTMyLDIzaDF2MWgtMXpNMzQsMjNoMXYxaC0xek00LDI0aDF2MWgtMXpNNSwyNGgxdjFoLTF6TTYsMjRoMXYxaC0xek03LDI0aDF2MWgtMXpNOCwyNGgxdjFoLTF6TTEwLDI0aDF2MWgtMXpNMTEsMjRoMXYxaC0xek0xMiwyNGgxdjFoLTF6TTEzLDI0aDF2MWgtMXpNMTQsMjRoMXYxaC0xek0xNiwyNGgxdjFoLTF6TTE4LDI0aDF2MWgtMXpNMTksMjRoMXYxaC0xek0yMywyNGgxdjFoLTF6TTI0LDI0aDF2MWgtMXpNMjUsMjRoMXYxaC0xek0yOSwyNGgxdjFoLTF6TTMyLDI0aDF2MWgtMXpNMzMsMjRoMXYxaC0xek0zNCwyNGgxdjFoLTF6TTMsMjVoMXYxaC0xek00LDI1aDF2MWgtMXpNNywyNWgxdjFoLTF6TTEwLDI1aDF2MWgtMXpNMTEsMjVoMXYxaC0xek0xMiwyNWgxdjFoLTF6TTE0LDI1aDF2MWgtMXpNMTYsMjVoMXYxaC0xek0xOCwyNWgxdjFoLTF6TTIxLDI1aDF2MWgtMXpNMjQsMjVoMXYxaC0xek0yNSwyNWgxdjFoLTF6TTI3LDI1aDF2MWgtMXpNMjksMjVoMXYxaC0xek0zMCwyNWgxdjFoLTF6TTMxLDI1aDF2MWgtMXpNMzMsMjVoMXYxaC0xek0yLDI2aDF2MWgtMXpNNCwyNmgxdjFoLTF6TTUsMjZoMXYxaC0xek02LDI2aDF2MWgtMXpNOCwyNmgxdjFoLTF6TTksMjZoMXYxaC0xek0xMCwyNmgxdjFoLTF6TTEyLDI2aDF2MWgtMXpNMTQsMjZoMXYxaC0xek0xNSwyNmgxdjFoLTF6TTE2LDI2aDF2MWgtMXpNMTcsMjZoMXYxaC0xek0xOSwyNmgxdjFoLTF6TTIyLDI2aDF2MWgtMXpNMjYsMjZoMXYxaC0xek0yNywyNmgxdjFoLTF6TTI4LDI2aDF2MWgtMXpNMjksMjZoMXYxaC0xek0zMCwyNmgxdjFoLTF6TTMzLDI2aDF2MWgtMXpNMzQsMjZoMXYxaC0xek0xMCwyN2gxdjFoLTF6TTEyLDI3aDF2MWgtMXpNMTMsMjdoMXYxaC0xek0xNCwyN2gxdjFoLTF6TTE3LDI3aDF2MWgtMXpNMTksMjdoMXYxaC0xek0yMCwyN2gxdjFoLTF6TTIxLDI3aDF2MWgtMXpNMjIsMjdoMXYxaC0xek0yNCwyN2gxdjFoLTF6TTI2LDI3aDF2MWgtMXpNMzAsMjdoMXYxaC0xek0zMSwyN2gxdjFoLTF6TTIsMjhoMXYxaC0xek0zLDI4aDF2MWgtMXpNNCwyOGgxdjFoLTF6TTUsMjhoMXYxaC0xek02LDI4aDF2MWgtMXpNNywyOGgxdjFoLTF6TTgsMjhoMXYxaC0xek0xMCwyOGgxdjFoLTF6TTEyLDI4aDF2MWgtMXpNMTMsMjhoMXYxaC0xek0xNSwyOGgxdjFoLTF6TTE4LDI4aDF2MWgtMXpNMjEsMjhoMXYxaC0xek0yMiwyOGgxdjFoLTF6TTI0LDI4aDF2MWgtMXpNMjUsMjhoMXYxaC0xek0yNiwyOGgxdjFoLTF6TTI4LDI4aDF2MWgtMXpNMzAsMjhoMXYxaC0xek0yLDI5aDF2MWgtMXpNOCwyOWgxdjFoLTF6TTEwLDI5aDF2MWgtMXpNMTQsMjloMXYxaC0xek0xNSwyOWgxdjFoLTF6TTIxLDI5aDF2MWgtMXpNMjIsMjloMXYxaC0xek0yMywyOWgxdjFoLTF6TTI0LDI5aDF2MWgtMXpNMjUsMjloMXYxaC0xek0yNiwyOWgxdjFoLTF6TTMwLDI5aDF2MWgtMXpNMzEsMjloMXYxaC0xek0zMiwyOWgxdjFoLTF6TTIsMzBoMXYxaC0xek00LDMwaDF2MWgtMXpNNSwzMGgxdjFoLTF6TTYsMzBoMXYxaC0xek04LDMwaDF2MWgtMXpNMTIsMzBoMXYxaC0xek0xNiwzMGgxdjFoLTF6TTE5LDMwaDF2MWgtMXpNMjIsMzBoMXYxaC0xek0yNSwzMGgxdjFoLTF6TTI2LDMwaDF2MWgtMXpNMjcsMzBoMXYxaC0xek0yOCwzMGgxdjFoLTF6TTI5LDMwaDF2MWgtMXpNMzAsMzBoMXYxaC0xek0zMiwzMGgxdjFoLTF6TTMzLDMwaDF2MWgtMXpNMzQsMzBoMXYxaC0xek0yLDMxaDF2MWgtMXpNNCwzMWgxdjFoLTF6TTUsMzFoMXYxaC0xek02LDMxaDF2MWgtMXpNOCwzMWgxdjFoLTF6TTEwLDMxaDF2MWgtMXpNMTIsMzFoMXYxaC0xek0xMywzMWgxdjFoLTF6TTE1LDMxaDF2MWgtMXpNMTYsMzFoMXYxaC0xek0yMCwzMWgxdjFoLTF6TTIxLDMxaDF2MWgtMXpNMjIsMzFoMXYxaC0xek0yNSwzMWgxdjFoLTF6TTI5LDMxaDF2MWgtMXpNMzEsMzFoMXYxaC0xek0zMywzMWgxdjFoLTF6TTM0LDMxaDF2MWgtMXpNMiwzMmgxdjFoLTF6TTQsMzJoMXYxaC0xek01LDMyaDF2MWgtMXpNNiwzMmgxdjFoLTF6TTgsMzJoMXYxaC0xek0xMCwzMmgxdjFoLTF6TTEyLDMyaDF2MWgtMXpNMTUsMzJoMXYxaC0xek0xNiwzMmgxdjFoLTF6TTIxLDMyaDF2MWgtMXpNMjUsMzJoMXYxaC0xek0yNiwzMmgxdjFoLTF6TTI4LDMyaDF2MWgtMXpNMjksMzJoMXYxaC0xek0zMSwzMmgxdjFoLTF6TTMyLDMyaDF2MWgtMXpNMiwzM2gxdjFoLTF6TTgsMzNoMXYxaC0xek0xMSwzM2gxdjFoLTF6TTE0LDMzaDF2MWgtMXpNMTUsMzNoMXYxaC0xek0xNywzM2gxdjFoLTF6TTE4LDMzaDF2MWgtMXpNMTksMzNoMXYxaC0xek0yMCwzM2gxdjFoLTF6TTIxLDMzaDF2MWgtMXpNMjQsMzNoMXYxaC0xek0yNiwzM2gxdjFoLTF6TTI4LDMzaDF2MWgtMXpNMjksMzNoMXYxaC0xek0zMCwzM2gxdjFoLTF6TTM0LDMzaDF2MWgtMXpNMiwzNGgxdjFoLTF6TTMsMzRoMXYxaC0xek00LDM0aDF2MWgtMXpNNSwzNGgxdjFoLTF6TTYsMzRoMXYxaC0xek03LDM0aDF2MWgtMXpNOCwzNGgxdjFoLTF6TTEwLDM0aDF2MWgtMXpNMTEsMzRoMXYxaC0xek0xMiwzNGgxdjFoLTF6TTEzLDM0aDF2MWgtMXpNMTYsMzRoMXYxaC0xek0xNywzNGgxdjFoLTF6TTE4LDM0aDF2MWgtMXpNMTksMzRoMXYxaC0xek0yMCwzNGgxdjFoLTF6TTIyLDM0aDF2MWgtMXpNMjMsMzRoMXYxaC0xek0yNCwzNGgxdjFoLTF6TTI3LDM0aDF2MWgtMXpNMzAsMzRoMXYxaC0xek0zMiwzNGgxdjFoLTF6IiBmaWxsPSIjMTIxODI2Ii8+Cjwvc3ZnPgo=" width="152" height="152" alt="打开 DeepSeek 2026 年度成绩单的二维码">
+            <figcaption>扫码，在手机里打开</figcaption>
+          </figure>
+        </div>
+
+        <div class="footer-bottom">
+          <span>DEEPSEEK 2026 / 一年，走了多远？</span>
+          <span>数据截至 2026.12.14 · <a href="#top">回到顶部 ↑</a></span>
+        </div>
+      </div>
+    </footer>
+  </main>
+<script>
+// 同一组能力曲线。每个点是当期官方发布中给出的最新读数。
+// 4 月取 V4-Pro Preview；之后取当期最新模型。具体的版本差异写在 note 里。
+window.DS2026_DATA = {
+  tracks: [
+    {
+      id: "deepswe",
+      tab: "修真实 Bug",
+      bench: "DeepSWE",
+      type: "编程 Agent · 任务解决率（%）",
+      blurb: "在真实代码仓库里完成软件工程任务。",
+      color: "#b53d13",
+      note: "4 月至 8 月的表格写作 DeepSWE，9 月至 10 月写作 DeepSWE v1.1；基准版本有变化，跨点比较请留一点余地。",
+      points: [
+        { date: "04.24", model: "V4-Pro Preview", value: 12.8 },
+        { date: "07.31", model: "V4-Flash-0731", value: 54.4 },
+        { date: "08.13", model: "V4-Pro-0813", value: 62.7 },
+        { date: "09.10", model: "V4.1-Flash", value: 74.2 },
+        { date: "10.17", model: "V4.1-Flash-1017", value: 77.0 }
+      ]
+    },
+    {
+      id: "tb21",
+      tab: "终端任务",
+      bench: "Terminal-Bench 2.1",
+      type: "终端 Agent · 通过率（%）",
+      blurb: "在命令行终端里完成真实的软件工程任务。",
+      color: "#3454e8",
+      note: "四个点都来自 Terminal-Bench 2.1，是这张图里版本最稳定的一条对照。",
+      points: [
+        { date: "04.24", model: "V4-Pro Preview", value: 72.1 },
+        { date: "07.31", model: "V4-Flash-0731", value: 82.7 },
+        { date: "08.13", model: "V4-Pro-0813", value: 87.9 },
+        { date: "09.10", model: "V4.1-Flash", value: 90.6 }
+      ]
+    },
+    {
+      id: "automation",
+      tab: "自动化任务",
+      bench: "Automation-Bench",
+      type: "工作流 Agent · 通过率（%）",
+      blurb: "把一段现实工作流交给 Agent，从第一步做到最后一步。",
+      color: "#7543c7",
+      note: "9 月表里写作 Automation-Bench，10 月表里写作 Automation-Bench v1.0.6；测试版本有变化。",
+      points: [
+        { date: "04.24", model: "V4-Pro Preview", value: 12.8 },
+        { date: "07.31", model: "V4-Flash-0731", value: 25.1 },
+        { date: "08.13", model: "V4-Pro-0813", value: 31.8 },
+        { date: "09.10", model: "V4.1-Flash", value: 54.8 },
+        { date: "10.17", model: "V4.1-Flash-1017", value: 60.5 }
+      ]
+    },
+    {
+      id: "ale",
+      tab: "长程任务",
+      bench: "Agents' Last Exam",
+      type: "长程 Agent · 通过率（%）",
+      blurb: "面向端到端、长程任务的 Agent 综合测试。",
+      color: "#0f6e58",
+      note: "四次发布使用同一名称的基准；测试框架与思考档位以当期官方口径为准。",
+      points: [
+        { date: "04.24", model: "V4-Pro Preview", value: 16.5 },
+        { date: "07.31", model: "V4-Flash-0731", value: 25.2 },
+        { date: "08.13", model: "V4-Pro-0813", value: 25.7 },
+        { date: "09.10", model: "V4.1-Flash", value: 31.8 },
+        { date: "10.17", model: "V4.1-Flash-1017", value: 35.4 }
+      ]
+    },
+    {
+      id: "hle",
+      tab: "硬知识",
+      bench: "HLE",
+      type: "跨学科难题 · 不使用工具 · 通过率（%）",
+      blurb: "Humanity's Last Exam：这里取不使用工具那一档。",
+      color: "#59667c",
+      note: "9 月 10 日是 36.8（括号里的纯文本子集为 39.1）；8 月 Pro 的 42.7 才是这张图的最高点，10 月 17 日为 42.6。",
+      points: [
+        { date: "04.24", model: "V4-Pro Preview", value: 37.7 },
+        { date: "07.31", model: "V4-Flash-0731", value: 37.8 },
+        { date: "08.13", model: "V4-Pro-0813", value: 42.7 },
+        { date: "09.10", model: "V4.1-Flash", value: 36.8 },
+        { date: "10.17", model: "V4.1-Flash-1017", value: 42.6 }
+      ]
+    }
+  ]
+};
+
+(() => {
+  "use strict";
+
+  const data = window.DS2026_DATA;
+  if (!data || !Array.isArray(data.tracks)) return;
+
+  const refs = {
+    trackApp: document.getElementById("trackApp"),
+    tabs: document.getElementById("trackTabs"),
+    trackType: document.getElementById("trackType"),
+    trackName: document.getElementById("trackName"),
+    trackBlurb: document.getElementById("trackBlurb"),
+    pointDate: document.getElementById("pointDate"),
+    pointModel: document.getElementById("pointModel"),
+    pointValue: document.getElementById("pointValue"),
+    pointDelta: document.getElementById("pointDelta"),
+    chartWrap: document.getElementById("chartWrap"),
+    timeRange: document.getElementById("timeRange"),
+    rangeStart: document.getElementById("rangeStart"),
+    rangeEnd: document.getElementById("rangeEnd"),
+    trackNoteText: document.getElementById("trackNoteText"),
+    playBtn: document.getElementById("playBtn"),
+    playIcon: document.getElementById("playIcon"),
+    playLabel: document.getElementById("playLabel"),
+    readProgress: document.getElementById("readProgress"),
+    navToggle: document.getElementById("navToggle"),
+    mobileNav: document.getElementById("mobileNav"),
+    copyLink: document.getElementById("copyLink"),
+    copyFeedback: document.getElementById("copyFeedback")
+  };
+
+  const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+  const state = {
+    trackIndex: 0,
+    pointIndex: 0,
+    playing: false,
+    playTimer: 0,
+    tweenFrame: 0,
+    displayedValue: 0,
+    menuOpen: false
+  };
+
+  const fmt = (value) => value.toFixed(1);
+
+  function humanDate(shortDate) {
+    const [month, day] = shortDate.split(".").map(Number);
+    return month + " 月 " + day + " 日";
+  }
+
+  function currentTrack() {
+    return data.tracks[state.trackIndex];
+  }
+
+  function currentPoint() {
+    return currentTrack().points[state.pointIndex];
+  }
+
+  function buildTabs() {
+    refs.tabs.textContent = "";
+    data.tracks.forEach((track, index) => {
+      const button = document.createElement("button");
+      button.type = "button";
+      button.className = "track-tab";
+      button.dataset.track = track.id;
+      button.style.setProperty("--tab-color", track.color);
+      button.setAttribute("aria-pressed", String(index === state.trackIndex));
+
+      const name = document.createElement("span");
+      name.className = "tab-name";
+      name.textContent = track.tab;
+
+      const bench = document.createElement("span");
+      bench.className = "tab-bench";
+      bench.textContent = track.bench;
+
+      button.append(name, bench);
+      button.addEventListener("click", () => selectTrack(index));
+      refs.tabs.append(button);
+    });
+  }
+
+  function syncTabs() {
+    [...refs.tabs.children].forEach((button, index) => {
+      button.setAttribute("aria-pressed", String(index === state.trackIndex));
+    });
+  }
+
+  function syncPlayButton() {
+    refs.playBtn.setAttribute("aria-pressed", String(state.playing));
+    refs.playBtn.setAttribute("aria-label", state.playing ? "暂停回放" : "回放这一年");
+    refs.playLabel.textContent = state.playing ? "暂停回放" : "回放这一年";
+    refs.playIcon.textContent = state.playing ? "Ⅱ" : "▶";
+  }
+
+  function stopPlayback() {
+    state.playing = false;
+    window.clearTimeout(state.playTimer);
+    state.playTimer = 0;
+    syncPlayButton();
+  }
+
+  function tweenNumber(from, to) {
+    window.cancelAnimationFrame(state.tweenFrame);
+    if (reducedMotion.matches || from === to) {
+      state.displayedValue = to;
+      refs.pointValue.textContent = fmt(to);
+      return;
+    }
+
+    const duration = 360;
+    const start = performance.now();
+    const tick = (now) => {
+      const progress = Math.min(1, (now - start) / duration);
+      const eased = 1 - Math.pow(1 - progress, 3);
+      const value = from + (to - from) * eased;
+      state.displayedValue = value;
+      refs.pointValue.textContent = fmt(value);
+      if (progress < 1) {
+        state.tweenFrame = window.requestAnimationFrame(tick);
+      } else {
+        state.displayedValue = to;
+        refs.pointValue.textContent = fmt(to);
+      }
+    };
+    state.tweenFrame = window.requestAnimationFrame(tick);
+  }
+
+  function updatePoint(index, options = {}) {
+    const animateNumber = options.animateNumber !== false;
+    const track = currentTrack();
+    const lastIndex = track.points.length - 1;
+    state.pointIndex = Math.max(0, Math.min(lastIndex, index));
+    const point = currentPoint();
+    const base = track.points[0].value;
+
+    refs.pointDate.textContent = point.date;
+    refs.pointModel.textContent = point.model;
+
+    const from = state.displayedValue;
+    if (animateNumber) {
+      tweenNumber(from, point.value);
+    } else {
+      window.cancelAnimationFrame(state.tweenFrame);
+      state.tweenFrame = 0;
+      state.displayedValue = point.value;
+      refs.pointValue.textContent = fmt(point.value);
+    }
+
+    if (state.pointIndex === 0) {
+      refs.pointDelta.textContent = "这一年的起点";
+    } else {
+      const difference = point.value - base;
+      const sign = difference >= 0 ? "+" : "−";
+      const ratio = point.value / base;
+      refs.pointDelta.textContent =
+        "较起点 " + sign + fmt(Math.abs(difference)) + " 分 · " + ratio.toFixed(1) + "×";
+    }
+
+    refs.timeRange.max = String(lastIndex);
+    refs.timeRange.value = String(state.pointIndex);
+    refs.timeRange.style.setProperty("--p", ((state.pointIndex / lastIndex) * 100).toFixed(1) + "%");
+    refs.timeRange.setAttribute(
+      "aria-valuetext",
+      humanDate(point.date) + "，" + point.model + "，" + fmt(point.value) + " 分"
+    );
+    refs.rangeStart.textContent = track.points[0].date;
+    refs.rangeEnd.textContent = track.points[lastIndex].date;
+
+    renderChart();
+  }
+
+  function selectTrack(index) {
+    if (index === state.trackIndex) return;
+    stopPlayback();
+    state.trackIndex = index;
+    const track = currentTrack();
+    const lastIndex = track.points.length - 1;
+    refs.trackApp.style.setProperty("--track", track.color);
+
+    refs.trackType.textContent = track.type;
+    refs.trackName.textContent = track.bench;
+    refs.trackBlurb.textContent = track.blurb;
+    refs.trackNoteText.textContent = track.note;
+    syncTabs();
+
+    state.pointIndex = lastIndex;
+    state.displayedValue = track.points[lastIndex].value;
+    refs.pointValue.textContent = fmt(state.displayedValue);
+    updatePoint(lastIndex, { animateNumber: false });
+
+    if (!reducedMotion.matches && typeof refs.chartWrap.animate === "function") {
+      refs.chartWrap.animate(
+        [
+          { opacity: 0.2, transform: "translateY(4px)" },
+          { opacity: 1, transform: "translateY(0)" }
+        ],
+        { duration: 280, easing: "ease-out" }
+      );
+    }
+  }
+
+  function chartGeometry() {
+    const width = Math.max(300, Math.round(refs.chartWrap.getBoundingClientRect().width || 700));
+    const compact = width < 520;
+    return {
+      width,
+      height: compact ? 300 : 376,
+      compact,
+      left: compact ? 34 : 44,
+      right: compact ? 20 : 27,
+      top: compact ? 35 : 42,
+      bottom: compact ? 39 : 44
+    };
+  }
+
+  function renderChart() {
+    const track = currentTrack();
+    const points = track.points;
+    const n = points.length;
+    const active = state.pointIndex;
+    const geo = chartGeometry();
+    const innerWidth = geo.width - geo.left - geo.right;
+    const innerHeight = geo.height - geo.top - geo.bottom;
+    const xAt = (index) => geo.left + (n === 1 ? innerWidth / 2 : (innerWidth * index) / (n - 1));
+    const yAt = (value) => geo.top + (1 - value / 100) * innerHeight;
+    const one = (number) => number.toFixed(1);
+    const gradientId = "chart-area-" + track.id;
+
+    const X = points.map((_, index) => xAt(index));
+    const Y = points.map((point) => yAt(point.value));
+
+    let grid = "";
+    [0, 25, 50, 75, 100].forEach((value) => {
+      const y = yAt(value);
+      grid += '<line class="chart-grid" x1="' + geo.left + '" y1="' + one(y) + '" x2="' +
+        (geo.width - geo.right) + '" y2="' + one(y) + '"></line>';
+      grid += '<text class="chart-axis" x="' + (geo.left - 8) + '" y="' + one(y + 3.4) +
+        '" text-anchor="end">' + value + "</text>";
+    });
+
+    const allPath = X.map((x, index) =>
+      (index === 0 ? "M" : "L") + one(x) + " " + one(Y[index])
+    ).join(" ");
+    const activePath = X.slice(0, active + 1).map((x, index) =>
+      (index === 0 ? "M" : "L") + one(x) + " " + one(Y[index])
+    ).join(" ");
+    const areaPath = activePath + " L" + one(X[active]) + " " + one(yAt(0)) +
+      " L" + one(X[0]) + " " + one(yAt(0)) + " Z";
+
+    let dots = "";
+    points.forEach((point, index) => {
+      const isFuture = index > active;
+      const isActive = index === active;
+      const classes = "chart-dot" + (isFuture ? " is-future" : "") + (isActive ? " is-active" : "");
+      const valueClasses = "chart-value" + (isFuture ? " is-future" : "") + (isActive ? " is-active" : "");
+      const dateClasses = "chart-date" + (isFuture ? " is-future" : "") + (isActive ? " is-active" : "");
+
+      dots += '<circle class="' + classes + '" cx="' + one(X[index]) + '" cy="' + one(Y[index]) +
+        '" r="' + (isActive ? (geo.compact ? 5.6 : 6.2) : 4.5) + '"></circle>';
+      dots += '<text class="' + valueClasses + '" x="' + one(X[index]) + '" y="' + one(Y[index] - (geo.compact ? 12 : 13)) +
+        '" text-anchor="middle" style="font-size:' + (geo.compact ? 12.5 : 15) + 'px">' + fmt(point.value) + "</text>";
+      dots += '<text class="' + dateClasses + '" x="' + one(X[index]) + '" y="' + one(geo.height - geo.bottom + 19) +
+        '" text-anchor="middle" style="font-size:' + (geo.compact ? 9 : 10) + 'px">' + point.date + "</text>";
+      dots += '<circle class="chart-point-hit" data-point="' + index + '" cx="' + one(X[index]) + '" cy="' + one(Y[index]) +
+        '" r="' + (geo.compact ? 22 : 29) + '"><title>' + point.date + " · " + point.model + " · " + fmt(point.value) + "%</title></circle>";
+    });
+
+    const cursorX = one(X[active]);
+    const svg = [
+      '<svg viewBox="0 0 ' + geo.width + " " + geo.height + '" role="presentation" aria-hidden="true">',
+      '<defs><linearGradient id="' + gradientId + '" x1="0" y1="0" x2="0" y2="1">',
+      '<stop offset="0%" stop-color="' + track.color + '" stop-opacity=".25"></stop>',
+      '<stop offset="100%" stop-color="' + track.color + '" stop-opacity=".015"></stop>',
+      "</linearGradient></defs>",
+      grid,
+      '<path class="chart-ghost" d="' + allPath + '"></path>',
+      '<path class="chart-area" d="' + areaPath + '" style="fill:url(#' + gradientId + ')"></path>',
+      '<path class="chart-line" d="' + activePath + '"></path>',
+      '<line class="chart-cursor" x1="' + cursorX + '" y1="' + geo.top + '" x2="' + cursorX + '" y2="' +
+        (geo.height - geo.bottom) + '"></line>',
+      dots,
+      "</svg>"
+    ].join("");
+
+    refs.chartWrap.innerHTML = svg;
+    refs.chartWrap.setAttribute(
+      "aria-label",
+      track.bench + "：" + points.map((point) => point.date + " " + point.model + " " + fmt(point.value) + " 分").join("；") +
+        "。当前选中 " + currentPoint().date + "，" + fmt(currentPoint().value) + " 分。"
+    );
+  }
+
+  function startPlayback() {
+    stopPlayback();
+    const lastIndex = currentTrack().points.length - 1;
+    updatePoint(0, { animateNumber: false });
+    state.playing = true;
+    syncPlayButton();
+
+    const advance = () => {
+      if (!state.playing) return;
+      if (state.pointIndex >= lastIndex) {
+        stopPlayback();
+        return;
+      }
+      updatePoint(state.pointIndex + 1, { animateNumber: true });
+      if (state.pointIndex >= lastIndex) {
+        state.playTimer = window.setTimeout(stopPlayback, 520);
+      } else {
+        state.playTimer = window.setTimeout(advance, 880);
+      }
+    };
+
+    state.playTimer = window.setTimeout(advance, 560);
+  }
+
+  refs.timeRange.addEventListener("input", (event) => {
+    stopPlayback();
+    updatePoint(Number(event.target.value), { animateNumber: true });
+  });
+
+  refs.chartWrap.addEventListener("click", (event) => {
+    const target = event.target.closest ? event.target.closest("[data-point]") : null;
+    if (!target) return;
+    stopPlayback();
+    updatePoint(Number(target.dataset.point), { animateNumber: true });
+  });
+
+  refs.playBtn.addEventListener("click", () => {
+    if (state.playing) stopPlayback();
+    else startPlayback();
+  });
+
+  let resizeFrame = 0;
+  window.addEventListener("resize", () => {
+    window.cancelAnimationFrame(resizeFrame);
+    resizeFrame = window.requestAnimationFrame(renderChart);
+  });
+
+  function setupLatestView() {
+    const tabs = [...document.querySelectorAll(".latest-tab")];
+    if (!tabs.length) return;
+    const panels = new Map(
+      tabs.map((tab) => [tab, document.getElementById(tab.getAttribute("aria-controls"))])
+    );
+
+    function activate(tab) {
+      tabs.forEach((candidate) => {
+        const selected = candidate === tab;
+        candidate.setAttribute("aria-selected", String(selected));
+        candidate.tabIndex = selected ? 0 : -1;
+        const panel = panels.get(candidate);
+        if (!panel) return;
+        panel.hidden = !selected;
+        if (selected) panel.classList.add("inview");
+      });
+    }
+
+    tabs.forEach((tab, index) => {
+      tab.addEventListener("click", () => activate(tab));
+      tab.addEventListener("keydown", (event) => {
+        let nextIndex = null;
+        if (event.key === "ArrowRight") nextIndex = (index + 1) % tabs.length;
+        else if (event.key === "ArrowLeft") nextIndex = (index - 1 + tabs.length) % tabs.length;
+        else if (event.key === "Home") nextIndex = 0;
+        else if (event.key === "End") nextIndex = tabs.length - 1;
+        if (nextIndex === null) return;
+        event.preventDefault();
+        tabs[nextIndex].focus();
+        activate(tabs[nextIndex]);
+      });
+    });
+  }
+
+  function setupMobileNav() {
+    const toggle = refs.navToggle;
+    const nav = refs.mobileNav;
+    if (!toggle || !nav) return;
+
+    function setOpen(open) {
+      state.menuOpen = open;
+      toggle.setAttribute("aria-expanded", String(open));
+      toggle.setAttribute("aria-label", open ? "关闭目录" : "打开目录");
+      nav.hidden = !open;
+    }
+
+    toggle.addEventListener("click", () => setOpen(!state.menuOpen));
+    nav.addEventListener("click", (event) => {
+      if (event.target.closest("a")) setOpen(false);
+    });
+    document.addEventListener("keydown", (event) => {
+      if (event.key === "Escape" && state.menuOpen) {
+        setOpen(false);
+        toggle.focus();
+      }
+    });
+    document.addEventListener("click", (event) => {
+      if (state.menuOpen && !event.target.closest(".masthead")) setOpen(false);
+    });
+    window.addEventListener("resize", () => {
+      if (window.innerWidth > 900 && state.menuOpen) setOpen(false);
+    });
+  }
+
+  function setupScrollProgress() {
+    if (!refs.readProgress) return;
+    let frame = 0;
+    const update = () => {
+      const documentHeight = document.documentElement.scrollHeight - window.innerHeight;
+      const progress = documentHeight > 0
+        ? Math.min(1, Math.max(0, window.scrollY / documentHeight))
+        : 0;
+      refs.readProgress.style.transform = "scaleX(" + progress.toFixed(4) + ")";
+    };
+    window.addEventListener("scroll", () => {
+      if (frame) return;
+      frame = window.requestAnimationFrame(() => {
+        frame = 0;
+        update();
+      });
+    }, { passive: true });
+    window.addEventListener("resize", update);
+    update();
+  }
+
+  function setupCopyLink() {
+    if (!refs.copyLink) return;
+    const feedback = refs.copyFeedback;
+    let resetTimer = 0;
+
+    refs.copyLink.addEventListener("click", async () => {
+      const shareLink = document.querySelector(".share-url");
+      const copyValue = shareLink ? shareLink.href : window.location.href;
+      let copied = false;
+
+      if (navigator.clipboard && typeof navigator.clipboard.writeText === "function") {
+        try {
+          await navigator.clipboard.writeText(copyValue);
+          copied = true;
+        } catch (error) {
+          copied = false;
+        }
+      }
+
+      if (!copied) {
+        const textArea = document.createElement("textarea");
+        textArea.value = copyValue;
+        textArea.setAttribute("readonly", "");
+        textArea.style.position = "fixed";
+        textArea.style.top = "-1000px";
+        textArea.style.opacity = "0";
+        document.body.appendChild(textArea);
+        textArea.focus();
+        textArea.select();
+        try {
+          copied = document.execCommand("copy");
+        } catch (error) {
+          copied = false;
+        }
+        textArea.remove();
+      }
+
+      window.clearTimeout(resetTimer);
+      if (copied) {
+        refs.copyLink.textContent = "已复制链接";
+        refs.copyLink.classList.add("is-copied");
+        feedback.textContent = "去微信粘贴给朋友吧。";
+        resetTimer = window.setTimeout(() => {
+          refs.copyLink.textContent = "复制链接";
+          refs.copyLink.classList.remove("is-copied");
+          feedback.textContent = "";
+        }, 2600);
+      } else {
+        feedback.textContent = "没能自动复制，请长按上面的网址手动复制。";
+      }
+    });
+  }
+
+  function setupReveal() {
+    const elements = [...document.querySelectorAll(".reveal")];
+    if (reducedMotion.matches || !("IntersectionObserver" in window)) {
+      elements.forEach((element) => element.classList.add("inview"));
+      return;
+    }
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add("inview");
+            observer.unobserve(entry.target);
+          }
+        });
+      },
+      { threshold: 0.08, rootMargin: "0px 0px -6% 0px" }
+    );
+    elements.forEach((element) => observer.observe(element));
+  }
+
+  function init() {
+    buildTabs();
+    const track = currentTrack();
+    refs.trackApp.style.setProperty("--track", track.color);
+    refs.trackType.textContent = track.type;
+    refs.trackName.textContent = track.bench;
+    refs.trackBlurb.textContent = track.blurb;
+    refs.trackNoteText.textContent = track.note;
+    syncTabs();
+
+    state.pointIndex = track.points.length - 1;
+    state.displayedValue = currentPoint().value;
+    refs.pointValue.textContent = fmt(state.displayedValue);
+    updatePoint(state.pointIndex, { animateNumber: false });
+    syncPlayButton();
+    setupReveal();
+    setupLatestView();
+    setupMobileNav();
+    setupScrollProgress();
+    setupCopyLink();
+  }
+
+  init();
+})();
+
+</script>
+</body>
+</html>

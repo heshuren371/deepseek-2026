@@ -1,0 +1,553 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f3eddf">
+  <meta name="description" content="DeepSeek 2026 年度成绩单：从 4 月首发的 V4 Preview，到 12 月 14 日的 V4.1-Flash-1214。可回放的年度基准曲线、1214 完整成绩单与六模型对比。">
+  <title>DeepSeek 2026：一年，走了多远？</title>
+  <link rel="canonical" href="https://heshuren371.github.io/deepseek-2026/">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="DeepSeek 2026：一年，走了多远？">
+  <meta property="og:description" content="从 4 月的 V4 Preview，到 12 月 14 日的 V4.1-Flash-1214。用 5 条能力曲线、1 张最新成绩单，看 DeepSeek 这一年走了多远。">
+  <meta property="og:url" content="https://heshuren371.github.io/deepseek-2026/">
+  <meta property="og:image" content="https://heshuren371.github.io/deepseek-2026/share-cover.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23121826'/%3E%3Cpath d='M15 43V21h10c8 0 13 4 13 11s-5 11-13 11H15zm8-6h1c4 0 6-2 6-5s-2-5-6-5h-1v10z' fill='%23f3eddf'/%3E%3Cpath d='M45 24l6 0-9 18h-6l9-18z' fill='%23ff6a2a'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="styles.css">
+  <script>document.documentElement.classList.add('js');</script>
+  <script src="data.js" defer></script>
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">跳到正文</a>
+
+  <header class="masthead">
+    <div class="wrap masthead-inner">
+      <a class="brand" href="#top" aria-label="DeepSeek 2026 年报，回到顶部">
+        <span class="brand-mark" aria-hidden="true">D</span>
+        <span class="brand-text">DeepSeek <b>2026</b></span>
+      </a>
+      <nav class="main-nav" aria-label="页面导航">
+        <a href="#december">最新成绩单</a>
+        <a href="#track">全年曲线</a>
+        <a href="#timeline">版本轨迹</a>
+        <a href="#sources">数据来源</a>
+      </nav>
+      <span class="update-chip"><i aria-hidden="true"></i>数据至 12.14</span>
+      <button class="nav-toggle" id="navToggle" type="button" aria-expanded="false" aria-controls="mobileNav" aria-label="打开目录">
+        <span>目录</span><span class="nav-toggle-icon" aria-hidden="true"><i></i><i></i></span>
+      </button>
+    </div>
+    <nav class="mobile-nav" id="mobileNav" aria-label="移动端页面导航" hidden>
+      <a href="#december"><span>01</span>最新成绩单</a>
+      <a href="#track"><span>02</span>全年曲线</a>
+      <a href="#timeline"><span>03</span>版本轨迹</a>
+      <a href="#sources"><span>04</span>数据来源</a>
+    </nav>
+    <div class="read-progress" aria-hidden="true"><span id="readProgress"></span></div>
+  </header>
+
+  <main id="main">
+    <section class="hero" id="top" aria-labelledby="hero-title">
+      <div class="wrap hero-wrap">
+        <div class="hero-copy">
+          <p class="eyebrow"><span class="eyebrow-line" aria-hidden="true"></span>2026 DEEPSEEK 年报 · 交互版</p>
+          <h1 id="hero-title">
+            <span class="h1-year">2026 年，</span>
+            <span class="h1-brand">DeepSeek</span>
+            <span class="h1-question">走了多远？</span>
+          </h1>
+          <p class="lede">本页只看 V4 主线：4 月 24 日，DeepSeek-V4 Preview 起步；12 月 14 日，V4.1-Flash-1214 接棒。中间隔了 234 天、7 次发布或更新。先看最新成绩单，再把时间往回拨。</p>
+          <div class="hero-actions">
+            <a class="scroll-link" href="#track"><span>从 4 月 24 日开始回放</span><span class="scroll-link-icon" aria-hidden="true">↓</span></a>
+            <a class="quiet-link" href="#december">先看 12.14 最新成绩单 <span aria-hidden="true">↘</span></a>
+          </div>
+        </div>
+
+        <aside class="score-card" aria-label="DeepSWE 基准：4 月 24 日为 12.8 分，10 月 17 日为 77.0 分，约 6 倍">
+          <div class="score-top">
+            <span>DeepSWE <i>/ 编程 Agent</i></span>
+            <span>04.24 → 10.17</span>
+          </div>
+          <div class="score-main">
+            <div class="score-side">
+              <span class="score-caption">年初旗舰</span>
+              <strong class="score-number">12.8</strong>
+              <span class="score-model">V4-Pro Preview</span>
+            </div>
+            <span class="score-arrow" aria-hidden="true">→</span>
+            <div class="score-side is-now">
+              <span class="score-caption">10 月读数</span>
+              <strong class="score-number">77.0</strong>
+              <span class="score-model">V4.1-Flash-1017</span>
+            </div>
+          </div>
+          <div class="score-bars" aria-hidden="true">
+            <div class="score-bar-row"><span>4 月</span><div class="score-track"><i style="--v:12.8"></i></div></div>
+            <div class="score-bar-row"><span>10 月</span><div class="score-track"><i class="is-now" style="--v:77"></i></div></div>
+          </div>
+          <div class="score-foot">
+            <div><strong>6.0×</strong><span>从 12.8 到 77.0<br>提升 64.2 分</span></div>
+            <a href="#december">1214 完整成绩单 <span aria-hidden="true">↓</span></a>
+          </div>
+          <p class="score-note">4 月取 V4-Pro Preview，10 月取 V4.1-Flash-1017。分数为官方自报。</p>
+        </aside>
+      </div>
+
+      <div class="wrap">
+        <dl class="hero-facts">
+          <div>
+            <dt>234<small>天</small></dt>
+            <dd>4.24 → 12.14</dd>
+          </div>
+          <div>
+            <dt>7<small>次</small></dt>
+            <dd>V4 主线发布 / 更新</dd>
+          </div>
+          <div>
+            <dt>5<small>条</small></dt>
+            <dd>本页可回放的基准曲线</dd>
+          </div>
+        </dl>
+      </div>
+      <span class="hero-watermark" aria-hidden="true">2026</span>
+      <span class="hero-ring" aria-hidden="true"></span>
+    </section>
+
+    <section class="december" id="december" aria-labelledby="december-title">
+      <span class="december-orb" aria-hidden="true"></span>
+      <div class="wrap">
+        <header class="section-head section-head--dark reveal">
+          <span class="section-num" aria-hidden="true">01</span>
+          <div class="section-head-copy">
+            <p class="eyebrow">12.14 最新成绩单</p>
+            <h2 id="december-title">最新一版，<br>五项全涨。</h2>
+            <p class="section-lede">V4.1-Flash-1214 的官方完整跑分：五项都高于 10 月 17 日的上一版，官方还给了四个参照模型。先看提升，再切到「看排行」看它在六个模型里排第几。</p>
+          </div>
+          <div class="perfect" aria-label="五项基准全部高于上一版">
+            <strong>5<span>/5</span></strong>
+            <small>全部高于<br>10.17</small>
+          </div>
+        </header>
+
+        <p class="latest-read reveal"><span class="note-label">先读一行</span><span class="latest-read-copy">官方表一共 6 个模型。1214 的 SWE-sweep 排 <b>第 1</b>，OSWorld V2.1 排 <b>第 2</b>；Terminal-Bench Science 0.1、THU-ResearchMath 两项排 <b>第 3</b>，Terminal-Bench 4.1 排 <b>第 4</b>。</span></p>
+
+        <div class="latest-switch reveal" role="tablist" aria-label="1214 成绩单视图">
+          <button class="latest-tab is-active" id="tabGain" type="button" role="tab" aria-selected="true" aria-controls="gainPanel" tabindex="0" data-latest-view="gain">
+            <span>看进步</span><small>vs 1017</small>
+          </button>
+          <button class="latest-tab" id="tabRivals" type="button" role="tab" aria-selected="false" aria-controls="rivalsPanel" tabindex="-1" data-latest-view="rivals">
+            <span>看排行</span><small>6 个模型</small>
+          </button>
+        </div>
+
+        <div class="jump-board reveal" id="gainPanel" role="tabpanel" aria-labelledby="tabGain">
+          <div class="jump-legend" aria-hidden="true">
+            <span>条形长度 = 得分（0–100）</span>
+            <span><i class="legend-swatch old"></i>1017　<i class="legend-swatch new"></i>1214</span>
+          </div>
+
+          <article class="jump-row">
+            <span class="jump-index" aria-hidden="true">01</span>
+            <div class="jump-name">
+              <h3>Terminal-Bench 4.1</h3>
+              <p>终端里的真实工程任务。</p>
+            </div>
+            <div class="jump-bars" aria-hidden="true">
+              <div class="bar-row"><span>1017</span><div class="bar-track"><i class="bar-fill bar-fill--old" style="--v:39.2;--d:0s"></i></div></div>
+              <div class="bar-row"><span>1214</span><div class="bar-track"><i class="bar-fill bar-fill--new" style="--v:61.1;--d:.08s"></i></div></div>
+            </div>
+            <div class="jump-score">
+              <div class="score-line"><span class="score-old">39.2</span><span class="score-to" aria-hidden="true">→</span><strong class="score-new">61.1</strong></div>
+              <div class="delta-line"><span>+21.9 分</span><span>1.56×</span></div>
+            </div>
+          </article>
+
+          <article class="jump-row">
+            <span class="jump-index" aria-hidden="true">02</span>
+            <div class="jump-name">
+              <h3>Terminal-Bench Science 0.1</h3>
+              <p>终端里的科研工作流。</p>
+            </div>
+            <div class="jump-bars" aria-hidden="true">
+              <div class="bar-row"><span>1017</span><div class="bar-track"><i class="bar-fill bar-fill--old" style="--v:11.3;--d:0s"></i></div></div>
+              <div class="bar-row"><span>1214</span><div class="bar-track"><i class="bar-fill bar-fill--new" style="--v:46.5;--d:.08s"></i></div></div>
+            </div>
+            <div class="jump-score">
+              <div class="score-line"><span class="score-old">11.3</span><span class="score-to" aria-hidden="true">→</span><strong class="score-new">46.5</strong></div>
+              <div class="delta-line"><span>+35.2 分</span><span>4.12×</span></div>
+            </div>
+          </article>
+
+          <article class="jump-row">
+            <span class="jump-index" aria-hidden="true">03</span>
+            <div class="jump-name">
+              <h3>SWE-sweep</h3>
+              <p>只给完整仓库，自己找出隐藏的 Bug。</p>
+            </div>
+            <div class="jump-bars" aria-hidden="true">
+              <div class="bar-row"><span>1017</span><div class="bar-track"><i class="bar-fill bar-fill--old" style="--v:4.9;--d:0s"></i></div></div>
+              <div class="bar-row"><span>1214</span><div class="bar-track"><i class="bar-fill bar-fill--new" style="--v:13.1;--d:.08s"></i></div></div>
+            </div>
+            <div class="jump-score">
+              <div class="score-line"><span class="score-old">4.9</span><span class="score-to" aria-hidden="true">→</span><strong class="score-new">13.1</strong></div>
+              <div class="delta-line"><span>+8.2 分</span><span>2.67×</span></div>
+            </div>
+          </article>
+
+          <article class="jump-row">
+            <span class="jump-index" aria-hidden="true">04</span>
+            <div class="jump-name">
+              <h3>OSWorld V2.1</h3>
+              <p>看屏幕、用键鼠，在真实系统里完成任务。</p>
+            </div>
+            <div class="jump-bars" aria-hidden="true">
+              <div class="bar-row"><span>1017</span><div class="bar-track"><i class="bar-fill bar-fill--old" style="--v:74.9;--d:0s"></i></div></div>
+              <div class="bar-row"><span>1214</span><div class="bar-track"><i class="bar-fill bar-fill--new" style="--v:83.3;--d:.08s"></i></div></div>
+            </div>
+            <div class="jump-score">
+              <div class="score-line"><span class="score-old">74.9</span><span class="score-to" aria-hidden="true">→</span><strong class="score-new">83.3</strong></div>
+              <div class="delta-line"><span>+8.4 分</span><span>1.11×</span></div>
+            </div>
+          </article>
+
+          <article class="jump-row">
+            <span class="jump-index" aria-hidden="true">05</span>
+            <div class="jump-name">
+              <h3>THU-ResearchMath</h3>
+              <p>清华的 65 道研究级数学题，私有测试集。</p>
+            </div>
+            <div class="jump-bars" aria-hidden="true">
+              <div class="bar-row"><span>1017</span><div class="bar-track"><i class="bar-fill bar-fill--old" style="--v:42.7;--d:0s"></i></div></div>
+              <div class="bar-row"><span>1214</span><div class="bar-track"><i class="bar-fill bar-fill--new" style="--v:65.7;--d:.08s"></i></div></div>
+            </div>
+            <div class="jump-score">
+              <div class="score-line"><span class="score-old">42.7</span><span class="score-to" aria-hidden="true">→</span><strong class="score-new">65.7</strong></div>
+              <div class="delta-line"><span>+23.0 分</span><span>1.54×</span></div>
+            </div>
+          </article>
+        </div>
+
+        <div class="leaderboard-panel reveal" id="rivalsPanel" role="tabpanel" aria-labelledby="tabRivals" hidden>
+          <div class="leaderboard-head">
+            <p>官方表里的 6 个模型</p>
+            <p>▲ = 本行最高 · 名次只在这 6 个模型里算 <span class="swipe-hint">左右滑动 →</span></p>
+          </div>
+          <div class="leaderboard-scroll" tabindex="0" role="region" aria-label="可横向滑动的基准对比表">
+            <table class="leaderboard">
+              <caption class="sr-only">DeepSeek-V4.1-Flash-1214 与 V4.1-Flash-1017、MiniMax M4、Kimi K3.1 Pro、GPT 6.2 Sol、Claude Opus 5.5 的基准对比。</caption>
+              <thead>
+                <tr>
+                  <th scope="col" class="lb-bench-head">基准</th>
+                  <th scope="col" class="lb-ds"><span>V4.1-Flash-1214</span><small>DeepSeek 最新</small></th>
+                  <th scope="col"><span>V4.1-Flash-1017</span><small>DeepSeek 上一版</small></th>
+                  <th scope="col">MiniMax M4</th>
+                  <th scope="col">Kimi K3.1 Pro</th>
+                  <th scope="col">GPT 6.2 Sol</th>
+                  <th scope="col">Claude Opus 5.5</th>
+                  <th scope="col" class="lb-rank-head">名次</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <th scope="row"><span class="lb-name">Terminal-Bench 4.1</span><small>终端工程任务</small></th>
+                  <td class="lb-ds">61.1</td>
+                  <td>39.2</td>
+                  <td>56.6</td>
+                  <td class="is-top">68.2</td>
+                  <td>61.5</td>
+                  <td>66.4</td>
+                  <td class="rank-cell"><span class="rank-num">4</span><small>/6</small></td>
+                </tr>
+                <tr>
+                  <th scope="row"><span class="lb-name">Terminal-Bench Science 0.1</span><small>终端科研工作流</small></th>
+                  <td class="lb-ds">46.5</td>
+                  <td>11.3</td>
+                  <td>42.9</td>
+                  <td>38.1</td>
+                  <td class="is-top">67.1</td>
+                  <td>63.3</td>
+                  <td class="rank-cell"><span class="rank-num">3</span><small>/6</small></td>
+                </tr>
+                <tr>
+                  <th scope="row"><span class="lb-name">SWE-sweep</span><small>自己找隐藏 Bug</small></th>
+                  <td class="lb-ds is-top">13.1</td>
+                  <td>4.9</td>
+                  <td>3.9</td>
+                  <td>2.9</td>
+                  <td>11.6</td>
+                  <td>10.1</td>
+                  <td class="rank-cell rank-cell--one"><span class="rank-num">1</span><small>/6</small></td>
+                </tr>
+                <tr>
+                  <th scope="row"><span class="lb-name">OSWorld V2.1</span><small>真实电脑操作</small></th>
+                  <td class="lb-ds">83.3</td>
+                  <td>74.9</td>
+                  <td>80.0</td>
+                  <td>79.6</td>
+                  <td>75.5</td>
+                  <td class="is-top">87.2</td>
+                  <td class="rank-cell"><span class="rank-num">2</span><small>/6</small></td>
+                </tr>
+                <tr>
+                  <th scope="row"><span class="lb-name">THU-ResearchMath</span><small>研究级数学 65 题</small></th>
+                  <td class="lb-ds">65.7</td>
+                  <td>42.7</td>
+                  <td>44.3</td>
+                  <td>53.9</td>
+                  <td class="is-top">86.2</td>
+                  <td>81.3</td>
+                  <td class="rank-cell"><span class="rank-num">3</span><small>/6</small></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <p class="leaderboard-foot">来源：<a href="https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash-1214" target="_blank" rel="noopener">DeepSeek-V4.1-Flash-1214 官方模型卡</a>（12.14）。名次含上一版 1017。</p>
+        </div>
+
+        <div class="december-notes reveal">
+          <p><span class="note-label">测试条件</span>Coding Agent 项目使用 Claude Code 框架测试；THU-ResearchMath 为清华大学的 65 道研究级数学题私有测试集。</p>
+          <p><span class="note-label">效率</span>官方说明：新模型的总输出长度和前代相近，用并行工具调用缩短了等待工具返回的时间，端到端任务耗时明显减少。</p>
+          <p><span class="note-label">口径冲突</span>Terminal-Bench 4.1 的 1017 旧值，官方公众号对比图写作 38.9，官方 Hugging Face 模型卡写作 39.2。本页取 39.2；两者相差 0.3 分。</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section track-section" id="track" aria-labelledby="track-title">
+      <div class="wrap">
+        <header class="section-head reveal">
+          <span class="section-num" aria-hidden="true">02</span>
+          <div class="section-head-copy">
+            <p class="eyebrow">全年曲线</p>
+            <h2 id="track-title">把时间往回拨。</h2>
+            <p class="section-lede">横轴是各次发布，纵轴是得分。这 5 条线取自 4–10 月的各期官方表；1214 没有重测这些旧基准，它的成绩单在上一节。选一条能力线，按下「回放这一年」，也可以拖动时间探针。</p>
+          </div>
+        </header>
+
+        <p class="scope-line reveal"><span class="note-label">口径</span>这 5 条长线最新到 10 月 17 日。12 月 14 日的 1214 公布的是另一组 5 项新基准，见上一节。</p>
+
+        <div class="track-app reveal" id="trackApp">
+          <div class="track-tabs" id="trackTabs" role="group" aria-label="选择能力基准"></div>
+          <div class="track-layout">
+            <div class="track-info">
+              <p class="track-type" id="trackType"></p>
+              <h3 id="trackName"></h3>
+              <p class="track-blurb" id="trackBlurb"></p>
+              <div class="readout">
+                <div class="readout-meta">
+                  <span id="pointDate">10.17</span>
+                  <span id="pointModel">V4.1-Flash-1017</span>
+                </div>
+                <div class="readout-value"><span id="pointValue">77.0</span><small>%</small></div>
+                <p class="readout-delta" id="pointDelta">较 4 月 +64.2 分 · 6.0×</p>
+              </div>
+            </div>
+
+            <div class="chart-col">
+              <div class="chart-head">
+                <span>得分率（%）</span>
+                <span>点击圆点，跳到那一站</span>
+              </div>
+              <div class="chart-wrap" id="chartWrap" role="img" aria-label="DeepSWE 在 2026 年的得分变化曲线"></div>
+            </div>
+          </div>
+
+          <div class="track-controls">
+            <button class="play-btn" id="playBtn" type="button" aria-label="回放这一年" aria-pressed="false">
+              <span class="play-icon" id="playIcon" aria-hidden="true">▶</span><span id="playLabel">回放这一年</span>
+            </button>
+            <div class="scrubber">
+              <label class="sr-only" for="timeRange">时间探针，选择发布节点</label>
+              <input id="timeRange" type="range" min="0" max="4" step="1" value="4" aria-valuetext="10 月 17 日，V4.1-Flash-1017，77.0 分">
+              <div class="scrub-ends" aria-hidden="true"><span id="rangeStart">04.24</span><span id="rangeEnd">10.17</span></div>
+            </div>
+          </div>
+          <p class="track-note"><span class="note-label">口径</span><span id="trackNoteText"></span></p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section timeline-section" id="timeline" aria-labelledby="timeline-title">
+      <div class="wrap">
+        <header class="section-head reveal">
+          <span class="section-num" aria-hidden="true">03</span>
+          <div class="section-head-copy">
+            <p class="eyebrow">版本轨迹</p>
+            <h2 id="timeline-title">七个节点，<br>从 Preview 到 1214。</h2>
+            <p class="section-lede">V4 主线上的第一个节点，是 4 月 24 日的 V4 Preview；12 月 14 日，当前版本 V4.1-Flash-1214 接棒。顺着时间排开，能看到能力之外，模型怎样一步步换架构、加模态、补 Agent 能力。</p>
+          </div>
+        </header>
+
+        <ol class="release-list">
+          <li class="release reveal" style="--tone:#b53d13">
+            <div class="release-date"><time datetime="2026-04-24">04.24</time><span>01 / 07</span></div>
+            <div class="release-marker" aria-hidden="true"></div>
+            <article class="release-card">
+              <div class="release-top"><span class="release-tag">V4 主线起点 · Preview</span></div>
+              <h3><a href="https://api-docs.deepseek.com/news/news260424/" target="_blank" rel="noopener">DeepSeek-V4 Preview <span class="ext" aria-hidden="true">↗</span></a></h3>
+              <p>Pro 和 Flash 两档同日上线并开源：1.6T / 49B 激活，284B / 13B 激活，1M 上下文成为标配。</p>
+              <div class="release-chips"><span>Pro 1.6T / 49B</span><span>Flash 284B / 13B</span><span>1M context</span><span>开源</span></div>
+            </article>
+          </li>
+
+          <li class="release reveal" style="--tone:#3454e8">
+            <div class="release-date"><time datetime="2026-07-31">07.31</time><span>02 / 07</span></div>
+            <div class="release-marker" aria-hidden="true"></div>
+            <article class="release-card">
+              <div class="release-top"><span class="release-tag">Flash 更新</span></div>
+              <h3><a href="https://api-docs.deepseek.com/updates/#date-2026-07-31" target="_blank" rel="noopener">DeepSeek-V4-Flash-0731 <span class="ext" aria-hidden="true">↗</span></a></h3>
+              <p>同架构、同尺寸，只重新做后训练。Terminal-Bench 2.1 82.7，DeepSWE 54.4，已经高过 4 月的 V4-Pro Preview。</p>
+              <div class="release-chips"><span>TB 2.1 82.7</span><span>DeepSWE 54.4</span><span>同尺寸重训</span></div>
+            </article>
+          </li>
+
+          <li class="release reveal" style="--tone:#7543c7">
+            <div class="release-date"><time datetime="2026-08-13">08.13</time><span>03 / 07</span></div>
+            <div class="release-marker" aria-hidden="true"></div>
+            <article class="release-card">
+              <div class="release-top"><span class="release-tag">Pro 正式版</span></div>
+              <h3><a href="https://api-docs.deepseek.com/news/news260813/" target="_blank" rel="noopener">DeepSeek-V4-Pro-0813 <span class="ext" aria-hidden="true">↗</span></a></h3>
+              <p>Agent 能力大幅补强，思考档位分成 low / high / max，并原生支持 Responses API。TB 2.1 87.9，DeepSWE 62.7。</p>
+              <div class="release-chips"><span>TB 2.1 87.9</span><span>DeepSWE 62.7</span><span>low / high / max</span></div>
+            </article>
+          </li>
+
+          <li class="release reveal" style="--tone:#0f6e58">
+            <div class="release-date"><time datetime="2026-08-21">08.21</time><span>04 / 07</span></div>
+            <div class="release-marker" aria-hidden="true"></div>
+            <article class="release-card">
+              <div class="release-top"><span class="release-tag">视觉实验版</span></div>
+              <h3><a href="https://api-docs.deepseek.com/news/news260821/" target="_blank" rel="noopener">DeepSeek-V4-Flash-Vision-Exp <span class="ext" aria-hidden="true">↗</span></a></h3>
+              <p>多模态视觉理解实验模型。纯文本能力与 V4-Flash 持平，多模态 Agent 基准明显抬升。</p>
+              <div class="release-chips"><span>Chartography 64.3</span><span>ZeroBench 35.0</span><span>视觉实验</span></div>
+            </article>
+          </li>
+
+          <li class="release reveal" style="--tone:#ad3514">
+            <div class="release-date"><time datetime="2026-09-10">09.10</time><span>05 / 07</span></div>
+            <div class="release-marker" aria-hidden="true"></div>
+            <article class="release-card">
+              <div class="release-top"><span class="release-tag">新架构</span></div>
+              <h3><a href="https://api-docs.deepseek.com/news/news260910/" target="_blank" rel="noopener">DeepSeek-V4.1-Flash <span class="ext" aria-hidden="true">↗</span></a></h3>
+              <p>换上新的 Causal Encoder–Decoder 架构：主干参数 552B，HF 完整权重 763B；输入激活 8B，输出激活 16B；原生视觉，1M 上下文。TB 2.1 90.6，DeepSWE 74.2。</p>
+              <div class="release-chips"><span>763B 完整权重</span><span>8B / 16B active</span><span>原生视觉</span></div>
+            </article>
+          </li>
+
+          <li class="release reveal" style="--tone:#3454e8">
+            <div class="release-date"><time datetime="2026-10-17">10.17</time><span>06 / 07</span></div>
+            <div class="release-marker" aria-hidden="true"></div>
+            <article class="release-card">
+              <div class="release-top"><span class="release-tag">继续加码 Agent</span></div>
+              <h3><a href="https://api-docs.deepseek.com/updates/#date-2026-10-17" target="_blank" rel="noopener">DeepSeek-V4.1-Flash-1017 <span class="ext" aria-hidden="true">↗</span></a></h3>
+              <p>同一条 V4.1-Flash 路线再更新。HLE 42.6，Terminal-Bench 4.0 42.3，DeepSWE v1.1 77.0，Automation-Bench 60.5。</p>
+              <div class="release-chips"><span>HLE 42.6</span><span>TB 4.0 42.3</span><span>DeepSWE 77.0</span></div>
+            </article>
+          </li>
+
+          <li class="release reveal" style="--tone:#b53d13">
+            <div class="release-date"><time datetime="2026-12-14">12.14</time><span>07 / 07</span></div>
+            <div class="release-marker" aria-hidden="true"></div>
+            <article class="release-card">
+              <div class="release-top"><span class="release-tag">最新 · Computer Use</span></div>
+              <h3><a href="https://api-docs.deepseek.com/updates/#date-2026-12-14" target="_blank" rel="noopener">DeepSeek-V4.1-Flash-1214 <span class="ext" aria-hidden="true">↗</span></a></h3>
+              <p>长程任务与电脑操作加强，并行工具调用减少等待；由 NVIDIA 与昇腾 950DT GPU 联合训练。Terminal-Bench 4.1 61.1，OSWorld V2.1 83.3，THU-ResearchMath 65.7。</p>
+              <div class="release-chips"><span>TB 4.1 61.1</span><span>OSWorld 83.3</span><span>Computer Use</span></div>
+            </article>
+          </li>
+        </ol>
+        <p class="timeline-scope"><span class="note-label">范围</span>这里只排 V4 主线。2026 年 1 月 27 日还有一支 DeepSeek-OCR-2（OCR 专用），不在这条主线里。</p>
+      </div>
+    </section>
+
+    <section class="section shifts-section" aria-labelledby="shifts-title">
+      <div class="wrap">
+        <header class="section-head reveal">
+          <span class="section-num" aria-hidden="true">04</span>
+          <div class="section-head-copy">
+            <p class="eyebrow">分数之外</p>
+            <h2 id="shifts-title">还有三条变化，<br>没有写在分数里。</h2>
+            <p class="section-lede">同样一年，参数规模、输入模态和缓存成本，也换了样子。</p>
+          </div>
+        </header>
+
+        <div class="shift-grid">
+          <article class="shift-card reveal">
+            <p class="shift-label">规模 <span>SIZE</span></p>
+            <p class="shift-big">1.6T <span aria-hidden="true">→</span> 763B</p>
+            <h3>更小的那杯，<br>接下旗舰的班。</h3>
+            <p>4 月的 V4-Pro 是 1.6T；9 月的 V4.1-Flash 按 HF 的完整权重是 763B。官方发布稿把 552B 称作主干参数，论文另列 196B Engram。官方称它的整体基准表现超过了当时的旗舰 V4-Pro 0813。</p>
+            <p class="shift-foot">这里用 HF 完整权重口径；两代架构不同，不能只看大小。</p>
+          </article>
+
+          <article class="shift-card shift-card--blue reveal">
+            <p class="shift-label">模态 <span>MODALITY</span></p>
+            <p class="shift-chain"><span>文本</span><i aria-hidden="true">→</i><span>视觉</span><i aria-hidden="true">→</i><span>电脑</span></p>
+            <h3>从读字，<br>到看屏，再到动手。</h3>
+            <p>8 月 Vision-Exp 先试水，9 月 V4.1-Flash 把原生视觉做进模型，12 月 1214 加强 Computer Use：看屏幕、操作电脑，完成长程任务。</p>
+            <p class="shift-foot">从“页面里的输入框”，走到“屏幕上的鼠标和键盘”。</p>
+          </article>
+
+          <article class="shift-card shift-card--ink reveal">
+            <p class="shift-label">成本 <span>EFFICIENCY</span></p>
+            <p class="shift-efficiency"><span><strong>1/4</strong> HBM</span><span><strong>1/8</strong> SSD</span></p>
+            <h3>同样的智能，<br>缓存轻了。</h3>
+            <p>V4.1-Flash 的 KV cache 相对前代只需 1/4 的 HBM 和 1/8 的 SSD 存储；同期，它的 API 价格也下调了。</p>
+            <p class="shift-foot">缓存效率直接影响 Agent 跑长任务时的成本。</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <footer class="sources" id="sources" aria-labelledby="sources-title">
+      <div class="wrap">
+        <div class="sources-layout">
+          <div class="sources-intro reveal">
+            <p class="eyebrow">数据来源</p>
+            <h2 id="sources-title">口径与出处</h2>
+            <p>本页分数均来自 DeepSeek 官方发布，为厂商自报。不同基准的版本、工具、思考档位和测试框架并不完全一致；它们适合看一年的方向，不适合当作绝对排名。</p>
+            <p>参数口径：HF 模型页的 safetensors 统计为 763B（763,205,315,794）；官方发布稿的 552B 是主干参数，技术报告另列 196B Engram。</p>
+            <p>本页只计 V4 主线：4 月 24 日 V4 Preview → 12 月 14 日 V4.1-Flash-1214。2026 年 1 月 27 日还有一支 DeepSeek-OCR-2（OCR 专用），不在本页范围里；1–3 月没有其他对话 / API 模型发布。</p>
+          </div>
+
+          <ol class="source-list reveal">
+            <li><a href="https://github.com/deepseek-ai/DeepSeek-OCR-2" target="_blank" rel="noopener"><span>01.27</span>DeepSeek-OCR-2（支线，不在本页比较范围） <span aria-hidden="true">↗</span></a></li>
+            <li><a href="https://api-docs.deepseek.com/news/news260424/" target="_blank" rel="noopener"><span>04.24</span>DeepSeek-V4 Preview Release <span aria-hidden="true">↗</span></a></li>
+            <li><a href="https://api-docs.deepseek.com/updates/" target="_blank" rel="noopener"><span>07.31 起</span>DeepSeek API Change Log <span aria-hidden="true">↗</span></a></li>
+            <li><a href="https://api-docs.deepseek.com/news/news260813/" target="_blank" rel="noopener"><span>08.13</span>DeepSeek-V4-Pro GA Release <span aria-hidden="true">↗</span></a></li>
+            <li><a href="https://api-docs.deepseek.com/news/news260821/" target="_blank" rel="noopener"><span>08.21</span>DeepSeek-V4-Flash-Vision-Exp Release <span aria-hidden="true">↗</span></a></li>
+            <li><a href="https://api-docs.deepseek.com/news/news260910/" target="_blank" rel="noopener"><span>09.10</span>DeepSeek-V4.1-Flash Release（与 08.13 表合并得到 Preview 对照值） <span aria-hidden="true">↗</span></a></li>
+            <li><a href="https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash" target="_blank" rel="noopener"><span>09.10</span>DeepSeek-V4.1-Flash HF 模型卡（552B 主干；完整权重 763B） <span aria-hidden="true">↗</span></a></li>
+            <li><a href="https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash-1214" target="_blank" rel="noopener"><span>12.14</span>DeepSeek-V4.1-Flash-1214 模型卡（含 1017 对照；TB 4.1 旧值作 39.2） <span aria-hidden="true">↗</span></a></li>
+            <li><a href="https://mp.weixin.qq.com/s?__biz=Mzk0OTYwNzc3NQ==&amp;mid=2247486010&amp;idx=1&amp;sn=3ee99b7f429f8da832433dd49cc7b9aa" target="_blank" rel="noopener"><span>12.14</span>DeepSeek 官方公众号：V4.1 Flash 进阶更新（TB 4.1 旧值可查看其 38.9 的图） <span aria-hidden="true">↗</span></a></li>
+          </ol>
+        </div>
+
+        <div class="share-strip reveal" id="share">
+          <div class="share-copy">
+            <p class="eyebrow">分享这份成绩单</p>
+            <h2>发给朋友，<br>一起看这一年。</h2>
+            <p>手机、平板、电脑，点开就能看。不需要下载，也不需要登录。</p>
+            <div class="share-actions">
+              <button class="copy-btn" id="copyLink" type="button">复制链接</button>
+              <a class="share-url" href="https://heshuren371.github.io/deepseek-2026/" target="_blank" rel="noopener">heshuren371.github.io/deepseek-2026/ <span aria-hidden="true">↗</span></a>
+              <span class="copy-feedback" id="copyFeedback" role="status" aria-live="polite"></span>
+            </div>
+            <p class="share-note">在微信里，请用右上角「…」发送给朋友；或长按网址复制。</p>
+          </div>
+          <figure class="share-qr">
+            <img src="share-qr.svg" width="152" height="152" alt="打开 DeepSeek 2026 年度成绩单的二维码">
+            <figcaption>扫码，在手机里打开</figcaption>
+          </figure>
+        </div>
+
+        <div class="footer-bottom">
+          <span>DEEPSEEK 2026 / 一年，走了多远？</span>
+          <span>数据截至 2026.12.14 · <a href="#top">回到顶部 ↑</a></span>
+        </div>
+      </div>
+    </footer>
+  </main>
+</body>
+</html>
